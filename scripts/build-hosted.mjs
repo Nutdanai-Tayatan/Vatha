@@ -13,7 +13,10 @@ if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.url ?? "") ||
 }
 
 await mkdir(output, { recursive: true });
-for (const name of ["history.html", "history.js", "research.html", "saas-ref.html", "voice-agent.css"]) {
+for (const name of [
+  "history.html", "history.js", "mobile-audio.html", "mobile-audio.js", "research.html",
+  "saas-ref.html", "voice-agent.css",
+]) {
   await copyFile(new URL(`web/${name}`, root), new URL(name, output));
 }
 await copyFile(new URL("web/hosted-index.html", root), new URL("index.html", output));

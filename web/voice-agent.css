@@ -88,6 +88,13 @@ code { overflow-wrap: anywhere; }
 .practice-controls button:enabled { cursor: pointer; }
 .practice-controls #start-practice { background: var(--green); color: white; }
 .practice-controls button:disabled { opacity: .5; }
+#mobile-start { background: var(--green); color: white; }
+.mobile-clip { display: block; max-width: 100%; margin: 4px 0; font: inherit; }
+.mobile-audio-controls { margin: 14px 0 8px; }
+.mobile-audio-track meter { display: block; width: 100%; height: 16px; }
+.mobile-audio-track audio { width: 100%; margin-top: 8px; }
+.mobile-audio-track [hidden] { display: none !important; }
+#mobile-how-heading + ol { margin-bottom: 12px; }
 #practice-turns { overflow-wrap: anywhere; }
 #practice-draft { color: var(--muted); }
 

@@ -274,6 +274,12 @@ class Server:
     async def conversation_page(self, _request):
         return web.FileResponse(ROOT / "web" / "conversation.html")
 
+    async def mobile_audio_page(self, _request):
+        return web.FileResponse(ROOT / "web" / "mobile-audio.html")
+
+    async def mobile_audio_script(self, _request):
+        return web.FileResponse(ROOT / "web" / "mobile-audio.js", headers={"Content-Type": "text/javascript"})
+
     async def conversation_script(self, _request):
         return web.FileResponse(ROOT / "web" / "conversation.js", headers={"Content-Type": "text/javascript"})
 
@@ -573,6 +579,8 @@ if __name__ == "__main__":
                     web.get("/history/config", server.history_config),
                     web.get("/voice-agent.css", server.voice_agent_styles),
                     web.get("/conversation", server.conversation_page),
+                    web.get("/mobile-audio", server.mobile_audio_page),
+                    web.get("/mobile-audio.js", server.mobile_audio_script),
                     web.get("/conversation.js", server.conversation_script),
                     web.get("/conversation/stream", server.conversation_stream),
                     web.post("/mic/whisper", server.whisper_mic),

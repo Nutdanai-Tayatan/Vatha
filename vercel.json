@@ -5,6 +5,7 @@
   "buildCommand": "node scripts/build-hosted.mjs",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/mobile-audio", "destination": "/mobile-audio.html" },
     { "source": "/history/config", "destination": "/history-config.json" },
     { "source": "/history", "destination": "/history.html" },
     { "source": "/research/saas-ref", "destination": "/saas-ref.html" },
