@@ -1,5 +1,7 @@
 "use strict";
 
+import { hasTranscriptLogin, startTranscription } from "/mobile-stt.js";
+
 const get = id => document.getElementById(`mobile-${id}`);
 const startButton = get("start");
 const playButton = get("play");
@@ -7,10 +9,19 @@ const stopButton = get("stop");
 const clipInput = get("clip");
 const status = get("status");
 const clipStatus = get("clip-status");
+const model = get("model");
+const micLanguage = get("mic-language");
+const clipLanguage = get("clip-language");
+const loginLink = get("login");
+const hosted = !["127.0.0.1", "localhost"].includes(location.hostname);
 const levels = [get("mic-level"), get("clip-level")];
 const outputs = ["mic", "clip"].map(track => ({
   audio: get(`${track}-audio`),
   download: get(`${track}-download`),
+  text: get(`${track}-text`),
+  final: get(`${track}-final`),
+  draft: get(`${track}-draft`),
+  error: get(`${track}-error`),
 }));
 const AudioContextType = window.AudioContext || window.webkitAudioContext;
 const supported = Boolean(window.isSecureContext && navigator.mediaDevices?.getUserMedia &&
@@ -22,6 +33,25 @@ function setButtons(phase) {
   clipInput.disabled = phase !== "idle";
   playButton.disabled = phase !== "recording";
   stopButton.disabled = phase !== "recording";
+  model.disabled = phase !== "idle";
+  micLanguage.disabled = phase !== "idle" || !model.value;
+  clipLanguage.disabled = micLanguage.disabled;
+}
+
+function updateTranscript(index, { final, draft, error = "" }) {
+  const output = outputs[index];
+  output.final.textContent = final;
+  output.draft.textContent = draft;
+  output.error.textContent = error;
+}
+
+function updateModel() {
+  get("model-note").textContent = model.value
+    ? "เมื่อเริ่ม ระบบส่งเสียงสองแทร็กให้ Soniox ถอดสดด้วยบัญชีทดสอบ Vatha"
+    : "ไฟล์เสียงอยู่ชั่วคราวในเบราว์เซอร์และเปิดฟังได้เมื่อจบรอบ";
+  loginLink.hidden = !model.value || hasTranscriptLogin();
+  updateClipStatus();
+  setButtons("idle");
 }
 
 function testSignal(context) {
@@ -94,6 +124,7 @@ function updateLevels(run) {
 function release(run) {
   clearTimeout(run.limit);
   cancelAnimationFrame(run.frame);
+  run.controller.abort();
   run.player?.stop();
   for (const track of run.mic?.getTracks() || []) track.stop();
   for (const track of run.output?.stream.getTracks() || []) track.stop();
@@ -112,7 +143,10 @@ async function stopRecording(reason = "") {
   for (const { recorder } of run.recorders) {
     if (recorder.state !== "inactive") recorder.stop();
   }
-  const results = await Promise.all(run.recorders.map(({ result }) => result));
+  const [results, transcripts] = await Promise.all([
+    Promise.all(run.recorders.map(({ result }) => result)),
+    run.transcription?.finish().catch(() => [false]),
+  ]);
   if (active !== run) return;
   release(run);
   active = null;
@@ -122,12 +156,18 @@ async function stopRecording(reason = "") {
   const message = complete
     ? (run.played ? "บันทึกเสร็จแล้ว เปิดฟังทั้งสองแทร็กได้" : "บันทึกเสร็จแล้ว รอบนี้ยังไม่ได้กดเล่นเสียงตัวอย่าง")
     : "บันทึกได้ไม่ครบทั้งสองแทร็ก ลองเปิดหน้าเดิมแล้วเริ่มใหม่";
-  status.textContent = [reason, message].filter(Boolean).join(" · ");
+  const incomplete = transcripts?.some(result => !result) ? "ข้อความอาจมาไม่ครบ" : "";
+  status.textContent = [reason, message, incomplete].filter(Boolean).join(" · ");
 }
 
 startButton.addEventListener("click", async () => {
   if (active || !supported) return;
-  const run = { phase: "starting", recorders: [] };
+  if (model.value && !hasTranscriptLogin()) {
+    loginLink.hidden = false;
+    status.textContent = "ลงชื่อเข้าใช้ก่อนถอดสด หรือเลือกบันทึกเสียงอย่างเดียว";
+    return;
+  }
+  const run = { phase: "starting", recorders: [], controller: new AbortController() };
   active = run;
   setButtons(run.phase);
   status.textContent = "กำลังขอสิทธิ์ใช้ไมโครโฟน…";
@@ -149,6 +189,10 @@ startButton.addEventListener("click", async () => {
       } catch {
         throw new Error("อ่านไฟล์เสียงไม่ได้ ลองไฟล์ MP3, M4A หรือ WAV");
       }
+    } else if (model.value) {
+      const response = await fetch("/mobile-sample.mp3", { signal: run.controller.signal });
+      if (!response.ok) throw new Error("โหลดเสียงพูดตัวอย่างไม่ได้ ลองเลือกไฟล์เสียงจากเครื่อง");
+      run.clip = await run.context.decodeAudioData(await response.arrayBuffer());
     } else {
       run.clip = testSignal(run.context);
     }
@@ -178,6 +222,25 @@ startButton.addEventListener("click", async () => {
     run.silence.connect(clipMeter);
     run.silence.start();
 
+    outputs.forEach((output, index) => {
+      output.text.hidden = !model.value;
+      updateTranscript(index, { final: "", draft: "" });
+    });
+    if (model.value) {
+      status.textContent = "กำลังเชื่อม Soniox สำหรับทั้งสองแทร็ก…";
+      run.transcription = await startTranscription({
+        context: run.context,
+        sources: [micSource, clipMeter],
+        silence: silent,
+        model: model.value,
+        languages: [micLanguage.value, clipLanguage.value || (file ? micLanguage.value : "en")],
+        onUpdate: (index, result) => { if (active === run) updateTranscript(index, result); },
+        signal: run.controller.signal,
+      });
+      if (active !== run) return;
+      if (document.hidden) throw new Error("กลับมาที่หน้า Vatha แล้วเริ่มบันทึกอีกครั้ง");
+    }
+
     run.recorders = [createRecorder(run.mic), createRecorder(run.output.stream)];
     for (const { recorder } of run.recorders) {
       recorder.addEventListener("error", () => stopRecording("เบราว์เซอร์หยุดบันทึกเพราะเกิดข้อผิดพลาด"));
@@ -188,7 +251,9 @@ startButton.addEventListener("click", async () => {
     run.mic.getAudioTracks()[0].addEventListener("ended", () => stopRecording("ไมโครโฟนหยุดทำงาน"));
     run.limit = setTimeout(() => stopRecording("ครบ 60 วินาทีแล้ว"), 60_000);
     setButtons(run.phase);
-    status.textContent = "กำลังบันทึกทั้งสองแทร็ก ลองพูดก่อน แล้วกดเล่นเสียงตัวอย่าง";
+    status.textContent = model.value
+      ? "กำลังถอดเสียงสดทั้งสองแทร็ก ลองพูดก่อน แล้วกดเล่นเสียงตัวอย่าง"
+      : "กำลังบันทึกทั้งสองแทร็ก ลองพูดก่อน แล้วกดเล่นเสียงตัวอย่าง";
     updateLevels(run);
   } catch (error) {
     if (active !== run) return;
@@ -201,6 +266,7 @@ startButton.addEventListener("click", async () => {
     status.textContent = error.name === "NotAllowedError"
       ? "ยังไม่ได้อนุญาตให้ใช้ไมโครโฟน ตรวจสิทธิ์ของเว็บแล้วลองใหม่"
       : (error.name === "Error" ? error.message : "เริ่มบันทึกไม่ได้ ลองเปิดใน Safari หรือ Chrome แล้วตรวจไมโครโฟน");
+    if (model.value && status.textContent.includes("ลงชื่อเข้าใช้")) loginLink.hidden = false;
   }
 });
 
@@ -233,7 +299,7 @@ playButton.addEventListener("click", async () => {
   }
 });
 
-clipInput.addEventListener("change", () => {
+function updateClipStatus() {
   const file = clipInput.files[0];
   if (file?.size > 12_000_000) {
     clipInput.value = "";
@@ -242,10 +308,14 @@ clipInput.addEventListener("change", () => {
   }
   clipStatus.textContent = file
     ? `เลือก ${file.name} แล้ว จะเล่นช่วงแรกไม่เกิน 20 วินาที`
-    : "ถ้าไม่เลือกไฟล์ จะใช้เสียงสัญญาณตัวอย่างในหน้า";
-});
+    : (model.value
+      ? "ถ้าไม่เลือกไฟล์ จะใช้เสียงพูดภาษาอังกฤษตัวอย่าง เลือกไฟล์ของคุณได้หากต้องการทดสอบคลิปภาษาไทย"
+      : "ถ้าไม่เลือกไฟล์ จะใช้เสียงสัญญาณตัวอย่างในหน้า");
+}
+clipInput.addEventListener("change", updateClipStatus);
 
 stopButton.addEventListener("click", () => stopRecording());
+model.addEventListener("change", updateModel);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stopRecording("หยุดบันทึกเมื่อออกจากหน้า");
 });
@@ -258,7 +328,11 @@ window.addEventListener("pagehide", () => {
     status.textContent = "พร้อมทดสอบ กดเริ่มบันทึกเพื่อเปิดไมโครโฟน";
   }
 });
-setButtons("idle");
+if (!hosted) {
+  model.value = "";
+  for (const option of model.options) if (option.value) option.disabled = true;
+}
+updateModel();
 status.textContent = supported
   ? "พร้อมทดสอบ กดเริ่มบันทึกเพื่อเปิดไมโครโฟน"
   : "เบราว์เซอร์นี้ใช้การบันทึกเสียงไม่ได้ ลองเปิดลิงก์ HTTPS ใน Safari หรือ Chrome";

@@ -7,6 +7,7 @@ const timeFormat = new Intl.DateTimeFormat("th-TH", { dateStyle: "medium", timeS
 let login = JSON.parse(sessionStorage.getItem(storageKey) || "null");
 let config;
 let busy = false;
+const returningToMobileAudio = new URLSearchParams(location.search).get("from") === "mobile-audio";
 
 async function request(path, { method = "GET", body, authenticated = true } = {}) {
   const headers = { apikey: config.key, "Content-Type": "application/json" };
@@ -129,6 +130,10 @@ ui("login").addEventListener("submit", async event => {
   note.textContent = "กำลังลงชื่อเข้าใช้…";
   try {
     remember(await request("/auth/v1/token?grant_type=password", { method: "POST", body, authenticated: false }));
+    if (returningToMobileAudio) {
+      location.assign("/mobile-audio");
+      return;
+    }
     await loadCalls();
   } catch {
     note.textContent = "ลงชื่อเข้าใช้ไม่สำเร็จ · ตรวจอีเมล รหัสผ่าน และการเชื่อมต่อ";
@@ -150,6 +155,12 @@ fetch("/history/config", { signal: AbortSignal.timeout(5000) }).then(response =>
 }).then(settings => {
   config = settings;
   remember(login);
-  if (login) loadCalls();
+  if (login && returningToMobileAudio) {
+    const link = document.createElement("a");
+    link.href = "/mobile-audio";
+    link.textContent = "กลับไปหน้าถอดเสียงบนมือถือ";
+    note.before(link);
+    loadCalls();
+  } else if (login) loadCalls();
   else note.textContent = "ลงชื่อเข้าใช้ด้วยบัญชี Vatha เพื่อดูประวัติสาย";
 }).catch(() => { note.textContent = "เชื่อมต่อระบบประวัติ Vatha ไม่ได้"; });

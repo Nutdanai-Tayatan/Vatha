@@ -94,6 +94,8 @@ code { overflow-wrap: anywhere; }
 .mobile-audio-track meter { display: block; width: 100%; height: 16px; }
 .mobile-audio-track audio { width: 100%; margin-top: 8px; }
 .mobile-audio-track [hidden] { display: none !important; }
+.mobile-transcript { min-height: 2.7em; padding-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mobile-draft { color: var(--muted); }
 #mobile-how-heading + ol { margin-bottom: 12px; }
 #practice-turns { overflow-wrap: anywhere; }
 #practice-draft { color: var(--muted); }

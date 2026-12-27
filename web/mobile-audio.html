@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ทดสอบเสียงบนมือถือ · Vatha</title>
   <link rel="stylesheet" href="/voice-agent.css">
-  <script defer src="/mobile-audio.js"></script>
+  <script type="module" src="/mobile-audio.js"></script>
 </head>
 <body>
   <main>
@@ -14,10 +14,27 @@
       <nav aria-label="เมนู"><a href="/history">ประวัติสาย</a></nav>
     </header>
     <h1>ทดสอบเสียงบนมือถือ</h1>
-    <p class="intro">ใส่หูฟัง แล้วบันทึกไมค์กับเสียงที่เล่นในหน้า Vatha แยกเป็นสองแทร็ก เปิดฟังเทียบกันเมื่อจบรอบ</p>
+    <p class="intro">ใส่หูฟังเพื่อถอดเสียงสดและบันทึกแยกสองฝั่ง จากไมค์กับเสียงที่เล่นในหน้า Vatha</p>
 
     <section class="section card primary" aria-labelledby="mobile-controls-heading">
-      <h2 id="mobile-controls-heading">บันทึกสองแทร็ก</h2>
+      <h2 id="mobile-controls-heading">ทดสอบสองแทร็ก</h2>
+      <div class="practice-controls mobile-audio-controls">
+        <label for="mobile-model">โมเดลถอดเสียง
+          <select id="mobile-model">
+            <option value="stt-rt-v6">Soniox stt-rt-v6</option>
+            <option value="stt-rt-v5">Soniox stt-rt-v5</option>
+            <option value="">บันทึกเสียงอย่างเดียว</option>
+          </select>
+        </label>
+        <label for="mobile-mic-language">ภาษาไมค์
+          <select id="mobile-mic-language"><option value="th">ไทย</option><option value="en">English</option></select>
+        </label>
+        <label for="mobile-clip-language">ภาษาเสียงตัวอย่าง
+          <select id="mobile-clip-language"><option value="">อัตโนมัติ</option><option value="th">ไทย</option><option value="en">English</option></select>
+        </label>
+      </div>
+      <p id="mobile-model-note">โหมดถอดสดใช้บัญชีทดสอบ Vatha และส่งเสียงทั้งสองแทร็กไปยัง Soniox ขณะบันทึก</p>
+      <p id="mobile-login" hidden><a href="/history?from=mobile-audio">ลงชื่อเข้าใช้เพื่อทดสอบ Soniox</a></p>
       <label for="mobile-clip">เลือกไฟล์เสียงพูดจากเครื่อง (ถ้ามี)</label>
       <input id="mobile-clip" class="mobile-clip" type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.webm">
       <p id="mobile-clip-status">ถ้าไม่เลือกไฟล์ จะใช้เสียงสัญญาณตัวอย่างในหน้า</p>
@@ -35,12 +52,16 @@
         <article class="card mobile-audio-track">
           <h3>ไมโครโฟน</h3>
           <meter id="mobile-mic-level" aria-label="ระดับเสียงไมโครโฟน" min="0" max="1" value="0"></meter>
+          <p id="mobile-mic-text" class="mobile-transcript" hidden><span id="mobile-mic-final"></span><span id="mobile-mic-draft" class="mobile-draft"></span></p>
+          <p id="mobile-mic-error" role="status"></p>
           <audio id="mobile-mic-audio" controls preload="metadata" hidden></audio>
           <a id="mobile-mic-download" hidden>ดาวน์โหลดเสียงไมค์</a>
         </article>
         <article class="card mobile-audio-track">
           <h3>เสียงตัวอย่างในหน้า</h3>
           <meter id="mobile-clip-level" aria-label="ระดับเสียงตัวอย่าง" min="0" max="1" value="0"></meter>
+          <p id="mobile-clip-text" class="mobile-transcript" hidden><span id="mobile-clip-final"></span><span id="mobile-clip-draft" class="mobile-draft"></span></p>
+          <p id="mobile-clip-error" role="status"></p>
           <audio id="mobile-clip-audio" controls preload="metadata" hidden></audio>
           <a id="mobile-clip-download" hidden>ดาวน์โหลดเสียงตัวอย่างที่บันทึก</a>
         </article>
@@ -55,7 +76,7 @@
         <li>ลองพูดทับเสียงตัวอย่าง แล้วกดหยุด เปิดฟังทั้งสองไฟล์แยกกัน</li>
       </ol>
       <p>เปิดหน้านี้ค้างไว้ระหว่างทดสอบ รอบละไม่เกิน 60 วินาที ไฟล์อยู่ชั่วคราวในหน้านี้จนเริ่มรอบใหม่หรือปิดหน้า</p>
-      <p>การทดสอบนี้เล่นเสียงจากในหน้า Vatha จึงใช้ตรวจการแยกแทร็กได้ เสียงจาก YouTube ในแอปอื่น สายโทรศัพท์ และการถอดข้อความด้วย Soniox เป็นคนละขั้นตอนทดสอบ</p>
+      <p>หน้านี้จับเสียงจากไมค์และคลิปที่เล่นใน Vatha การจับเสียงจาก LINE, Meet และสายซิมในมือถือเป็นการทดสอบแยก</p>
     </section>
   </main>
 </body>
