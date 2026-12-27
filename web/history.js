@@ -7,7 +7,8 @@ const timeFormat = new Intl.DateTimeFormat("th-TH", { dateStyle: "medium", timeS
 let login = JSON.parse(sessionStorage.getItem(storageKey) || "null");
 let config;
 let busy = false;
-const returningToMobileAudio = new URLSearchParams(location.search).get("from") === "mobile-audio";
+const mobilePage = new URLSearchParams(location.search).get("from");
+const returnPath = ["mobile-audio", "mobile-call"].includes(mobilePage) ? `/${mobilePage}` : null;
 
 async function request(path, { method = "GET", body, authenticated = true } = {}) {
   const headers = { apikey: config.key, "Content-Type": "application/json" };
@@ -130,8 +131,8 @@ ui("login").addEventListener("submit", async event => {
   note.textContent = "กำลังลงชื่อเข้าใช้…";
   try {
     remember(await request("/auth/v1/token?grant_type=password", { method: "POST", body, authenticated: false }));
-    if (returningToMobileAudio) {
-      location.assign("/mobile-audio");
+    if (returnPath) {
+      location.assign(returnPath);
       return;
     }
     await loadCalls();
@@ -155,10 +156,10 @@ fetch("/history/config", { signal: AbortSignal.timeout(5000) }).then(response =>
 }).then(settings => {
   config = settings;
   remember(login);
-  if (login && returningToMobileAudio) {
+  if (login && returnPath) {
     const link = document.createElement("a");
-    link.href = "/mobile-audio";
-    link.textContent = "กลับไปหน้าถอดเสียงบนมือถือ";
+    link.href = returnPath;
+    link.textContent = mobilePage === "mobile-call" ? "กลับไปหน้าสร้างสาย" : "กลับไปหน้าถอดเสียงบนมือถือ";
     note.before(link);
     loadCalls();
   } else if (login) loadCalls();

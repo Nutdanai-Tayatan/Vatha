@@ -5,6 +5,7 @@
   "buildCommand": "node scripts/build-hosted.mjs",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/mobile-call", "destination": "/mobile-call.html" },
     { "source": "/mobile-audio", "destination": "/mobile-audio.html" },
     { "source": "/windows-tests", "destination": "/windows-tests.html" },
     { "source": "/history/config", "destination": "/history-config.json" },

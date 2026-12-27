@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>โทรผ่าน Vatha · ทดสอบบนมือถือ</title>
+  <link rel="stylesheet" href="/voice-agent.css">
+  <script type="module" src="/mobile-call.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a class="brand" href="/">Vatha</a>
+    </header>
+    <h1 id="call-title">โทรผ่าน Vatha</h1>
+    <p id="call-intro" class="intro">สร้างลิงก์ให้อีกฝ่ายรับสายบนมือถือ แล้วดูบทถอดสดแยกคนพูด</p>
+
+    <section class="section card primary stack" aria-label="ควบคุมสาย">
+      <div id="call-settings" class="practice-controls">
+        <label for="call-model">โมเดลถอดเสียง
+          <select id="call-model">
+            <option value="stt-rt-v6">Soniox stt-rt-v6</option>
+            <option value="stt-rt-v5">Soniox stt-rt-v5</option>
+          </select>
+        </label>
+      </div>
+      <p id="call-consent">เมื่อเริ่มคุย Vatha จะส่งเสียงของทั้งสองฝ่ายไปถอดข้อความด้วย Soniox</p>
+      <p id="call-login" hidden><a href="/history?from=mobile-call">ลงชื่อเข้าใช้บัญชีทดสอบ Vatha</a></p>
+      <div class="practice-controls">
+        <button id="call-start" type="button" disabled>สร้างสายทดสอบ</button>
+        <button id="call-end" type="button" hidden>วางสาย</button>
+        <button id="call-play" type="button" hidden>เปิดเสียงคู่สาย</button>
+      </div>
+      <div id="call-invite" class="stack" hidden>
+        <label for="call-invite-url">ส่งลิงก์นี้ให้คู่สนทนา</label>
+        <input id="call-invite-url" type="url" readonly>
+        <div class="practice-controls">
+          <button id="call-share" type="button" hidden>แชร์ลิงก์</button>
+          <button id="call-copy" type="button">คัดลอกลิงก์</button>
+        </div>
+      </div>
+      <p id="call-status" role="status">กำลังตรวจความพร้อม…</p>
+      <p id="call-duration">เปิดหน้านี้ค้างไว้ระหว่างคุย สายทดสอบยาวได้ 60 วินาที</p>
+      <audio id="call-remote-audio" autoplay playsinline></audio>
+    </section>
+
+    <section class="section" id="call-transcript" aria-labelledby="call-transcript-title">
+      <h2 id="call-transcript-title">บทถอดเสียงสด</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>เสียงคุณ</h3>
+          <p class="mobile-transcript"><span id="call-local-final"></span><span id="call-local-draft" class="mobile-draft"></span></p>
+          <p id="call-local-error" role="status"></p>
+        </article>
+        <article class="card">
+          <h3>เสียงคู่สนทนา</h3>
+          <p class="mobile-transcript"><span id="call-remote-final"></span><span id="call-remote-draft" class="mobile-draft"></span></p>
+          <p id="call-remote-error" role="status"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
