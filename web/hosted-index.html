@@ -10,17 +10,33 @@
   <main>
     <header class="masthead">
       <a class="brand" href="/">Vatha</a>
-      <nav aria-label="เมนู"><a href="/history">ประวัติสาย</a><a href="/#research">Research</a></nav>
+      <nav aria-label="เมนู"><a href="#mvp">MVP Testing</a><a href="/history">ประวัติสาย</a><a href="#research">Research</a></nav>
     </header>
     <h1>Vatha</h1>
-    <p class="intro">ทดสอบเสียงบนมือถือ เปิดประวัติสาย และดูงานวิจัยของ Vatha</p>
-    <section class="section" aria-labelledby="mobile-audio-heading">
-      <h2 id="mobile-audio-heading">ทดสอบเสียง</h2>
-      <a class="card entry primary" href="/mobile-audio">
-        <h3>ทดสอบเสียงบนมือถือ</h3>
-        <p>บันทึกไมค์กับเสียงคลิปในหน้า Vatha แล้วเปิดฟังสองแทร็กแยกกัน</p>
-        <span class="action">เริ่มทดสอบ <span aria-hidden="true">↗</span></span>
-      </a>
+    <section class="section" id="mvp" aria-labelledby="mvp-heading">
+      <h2 id="mvp-heading">MVP Testing</h2>
+      <div class="grid">
+        <a class="card entry" href="/windows-tests#role-play">
+          <h3>AI Voice Agent · Role Play</h3>
+          <p>ซ้อมคุยกับลูกค้าจำลองด้วย Soniox Omnio หรือ Gemini Live</p>
+          <span class="action">เปิดทางเข้าชุด Windows <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="card entry" href="/windows-tests#soniox">
+          <h3>ถอดเสียงสองฝั่ง · Soniox</h3>
+          <p>ถอดเสียงสดจากไมค์และเสียงออก Windows ด้วย Soniox</p>
+          <span class="action">เปิดทางเข้าชุด Windows <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="card entry" href="/windows-tests#web-speech">
+          <h3>ถอดเสียงสองฝั่ง · Web Speech</h3>
+          <p>ทดสอบการถอดเสียงสองฝั่งด้วย Web Speech เพื่อเทียบกับ Soniox</p>
+          <span class="action">เปิดทางเข้าชุด Windows <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="card entry primary" href="/mobile-audio">
+          <h3>ทดสอบเสียงบนมือถือ</h3>
+          <p>บันทึกไมค์กับเสียงคลิปในหน้า Vatha แล้วฟังแยกสองแทร็ก</p>
+          <span class="action">เริ่มทดสอบบนเว็บ <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
     </section>
     <section class="section" aria-labelledby="call-history">
       <h2 id="call-history">ทบทวนสายงาน</h2>
@@ -45,7 +61,6 @@
         </a>
       </div>
     </section>
-    <p class="section notice">การซ้อมด้วยเสียงและการถอดเสียงสดอยู่ในชุดทดสอบบน Windows ส่วนการโทรผ่านซิมจากหน้าเว็บอยู่ระหว่างเตรียมระบบโทรกลาง</p>
   </main>
 </body>
 </html>

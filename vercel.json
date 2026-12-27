@@ -6,6 +6,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/mobile-audio", "destination": "/mobile-audio.html" },
+    { "source": "/windows-tests", "destination": "/windows-tests.html" },
     { "source": "/history/config", "destination": "/history-config.json" },
     { "source": "/history", "destination": "/history.html" },
     { "source": "/research/saas-ref", "destination": "/saas-ref.html" },

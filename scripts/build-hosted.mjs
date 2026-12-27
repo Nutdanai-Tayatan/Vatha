@@ -20,4 +20,5 @@ for (const name of [
   await copyFile(new URL(`web/${name}`, root), new URL(name, output));
 }
 await copyFile(new URL("web/hosted-index.html", root), new URL("index.html", output));
+await copyFile(new URL("web/hosted-windows-tests.html", root), new URL("windows-tests.html", output));
 await writeFile(new URL("history-config.json", output), JSON.stringify({ url: config.url, key: config.key }));
