@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ประวัติสาย · Vatha</title>
+  <link rel="stylesheet" href="/voice-agent.css">
+  <script src="/history.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a class="brand" href="/">Vatha</a>
+      <nav aria-label="เมนู"><a href="/">ชุดทดสอบ</a><a href="/#research">Research</a></nav>
+    </header>
+    <h1>ประวัติสาย</h1>
+    <p class="intro">อ่านคำถอดเสียงและฟังไมค์กับเสียงออก Windows ของสายที่บันทึกแล้ว</p>
+    <form id="login" class="section card" hidden>
+      <div class="practice-controls history-controls">
+        <label>อีเมล <input id="email" type="email" autocomplete="username" required></label>
+        <label>รหัสผ่าน <input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" id="sign-in">ลงชื่อเข้าใช้</button>
+      </div>
+    </form>
+    <div id="history-actions" class="practice-controls section" hidden>
+      <button id="refresh-history" type="button">รีเฟรชประวัติ</button>
+      <button id="sign-out" type="button">ออกจากบัญชี</button>
+    </div>
+    <p id="history-status" class="section" role="status">กำลังเชื่อมต่อประวัติสาย…</p>
+    <div id="calls" class="section stack"></div>
+    <template id="call">
+      <details class="card">
+        <summary></summary>
+        <p class="call-meta"></p>
+        <div class="grid call-audio">
+          <div><button type="button" data-track="mic">เปิดเสียงไมค์</button><audio controls preload="none" hidden></audio></div>
+          <div><button type="button" data-track="windows">เปิดเสียงออก Windows</button><audio controls preload="none" hidden></audio></div>
+        </div>
+        <ol class="transcript"></ol>
+      </details>
+    </template>
+  </main>
+</body>
+</html>

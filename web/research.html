@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Model Research · Vatha</title>
+  <link rel="stylesheet" href="/voice-agent.css">
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a class="brand" href="/">Vatha</a>
+      <nav aria-label="เมนู"><a href="/#research">Research</a><a href="/research/saas-ref" id="saas-references">SaaS Ref</a></nav>
+    </header>
+    <h1>AI Model Research</h1>
+    <p class="intro">ผลทดสอบและตัวเลือกโมเดลสำหรับ AI Role Play และการถอดเสียงสนทนาสองฝั่งของ Vatha</p>
+
+    <section class="section card primary" aria-labelledby="recommended-models">
+      <h2 id="recommended-models">สรุปโมเดลที่แนะนำ</h2>
+      <p><strong>ผลทดสอบ AI Role Play รอบนี้</strong> จากการลองคุยจริงใน Vatha ผู้ทดสอบพบว่า Soniox Omnio v1 ตอบกลับเป็นธรรมชาติกว่า Gemini Live 1</p>
+      <p><strong>ผลทดสอบถอดเสียงสดสองฝั่งรอบนี้</strong> ผู้ทดสอบพบว่า Soniox <code>stt-rt-v6</code> ถอดเสียงจากไมค์และเสียงออก Windows ได้ดีกว่า Web Speech ที่ใช้ทดสอบรอบแรก</p>
+      <div class="model-summary" role="region" aria-labelledby="recommended-models" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">งาน</th>
+              <th scope="col">โมเดล</th>
+              <th scope="col">ต้นทุน API</th>
+              <th scope="col">เหตุผลที่เลือก</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ถอดเสียงสดสองฝั่ง</th>
+              <td>Soniox <code>stt-rt-v6</code></td>
+              <td><strong>≈ $0.24/ชั่วโมง</strong> รวมสองฝั่ง</td>
+              <td>ถูกสุดในกลุ่มที่เทียบ และผลลองภาษาไทยของผู้ใช้ดี <a href="https://soniox.com/pricing">ราคา Soniox</a></td>
+            </tr>
+            <tr>
+              <th scope="row">AI Role Play</th>
+              <td>Gemini Live 1<br>ตัวแรกที่ทดสอบ</td>
+              <td><strong>≈ $0.14/รอบ 10 นาที</strong> เฉพาะค่าเสียงเมื่อส่งเสียงเข้า 10 นาทีและ AI พูด 5 นาที</td>
+              <td>รองรับภาษาไทยและมีโอกาสลดต้นทุนต่อรอบ <a href="https://aistudio.google.com/docs/pricing#gemini-live-1">ราคา Gemini</a></td>
+            </tr>
+            <tr>
+              <th scope="row">คู่เทียบ AI Role Play</th>
+              <td>Soniox Omnio v1</td>
+              <td><strong>$0.40/รอบ 10 นาที</strong> ภายในโควตาข้อความ</td>
+              <td>ราคาคาดการณ์ง่าย ใช้เทียบความเป็นธรรมชาติและจังหวะพูดแทรก <a href="https://soniox.com/pricing">ราคา Omnio</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section card primary" aria-labelledby="finding">
+      <h2 id="finding">ผลลอง Soniox</h2>
+      <p>จากที่ผู้ใช้ลองเอง Soniox ใช้ภาษาไทยได้ดีมาก จึงเป็นตัวเลือกที่น่าสนใจสำหรับ Vatha</p>
+      <p>ให้ <code>stt-rt-v6</code> เป็นตัวตั้งต้นด้านถอดเสียงจากผลลองภาษาไทยและต้นทุน ส่วนคู่ซ้อมให้เทียบ <strong>Gemini Live 1</strong> กับ <strong>Omnio v1</strong> ด้วยโจทย์เดียวกันก่อนเลือกตัวหลัก</p>
+      <p>เช็กเอกสารผู้ให้บริการล่าสุดเมื่อ <time datetime="2026-12-24">24 ธันวาคม 2026</time></p>
+    </section>
+
+    <section class="section" aria-labelledby="role-play-models">
+      <h2 id="role-play-models">คู่สนทนา AI สำหรับ Role Play</h2>
+      <div class="stack">
+        <article class="card">
+          <h3>Soniox Omnio v1 · ราคาอ้างอิงต่อรอบ</h3>
+          <p>รับและตอบด้วยเสียงได้ในเซสชันเดียว รองรับภาษาไทยและการพูดแทรก เหมาะสำหรับทดลองความสมจริงของลูกค้าจำลอง ราคา $2.40 ต่อชั่วโมงที่เชื่อมต่อ หรือ $0.40 ต่อรอบ 10 นาที ภายในโควตาข้อความที่รวมไว้</p>
+          <p class="sources"><a href="https://docs.soniox.com/omnio">คู่มือ Omnio</a> · <a href="https://docs.soniox.com/omnio/languages">ภาษาที่รองรับ</a> · <a href="https://soniox.com/pricing">ราคา</a></p>
+        </article>
+        <article class="card">
+          <h3>OpenAI GPT-Realtime-2.1 mini · คู่เทียบการรักษาบท</h3>
+          <p>โมเดลเสียงสนทนาที่ตั้งคำสั่งกำกับบทลูกค้าได้และรองรับ WebRTC เหมาะสำหรับเทียบการรักษาบท ความเร็ว และความเป็นธรรมชาติของภาษาไทย คิดราคาตามโทเคนเสียงและข้อความ</p>
+          <p class="sources"><a href="https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini">โมเดลและราคา</a></p>
+        </article>
+        <article class="card">
+          <h3>Google Gemini Live 1 · ทดสอบเป็นตัวหลัก</h3>
+          <p>โมเดลสนทนาด้วยเสียงใน Gemini Developer API รองรับภาษาไทย ค่าเสียงเข้า $3 และเสียงออก $12 ต่อหนึ่งล้านโทเคน เทียบจังหวะตอบ น้ำเสียง และการพูดแทรกกับ Omnio แล้วอ่านยอดจริงต่อรอบจากการใช้เสียง ข้อความ และแคช</p>
+          <p>ใน Artificial Analysis รุ่น High ได้คะแนนรวม 90 เทียบกับ Eleven Realtime v1 Mini ที่ 66 บนชุดประเมินการสนทนาทั่วไป ให้ใช้บทซ้อมภาษาไทยของ Vatha วัดผลและต้นทุนของการตั้งค่าที่จะใช้จริง</p>
+          <p class="sources"><a href="https://aistudio.google.com/docs/models/gemini-live-1">คู่มือ Gemini Live 1</a> · <a href="https://aistudio.google.com/docs/live-api/capabilities">ภาษาที่รองรับ</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-live-1">ราคา Gemini Developer API</a> · <a href="https://artificialanalysis.ai/speech-to-speech">Artificial Analysis</a></p>
+        </article>
+        <article class="card">
+          <h3>Eleven Realtime v1 Mini · คู่เทียบความเป็นธรรมชาติ</h3>
+          <p>โมเดลสนทนาเสียงจริงที่รองรับภาษาไทยครบทั้งฟังและตอบ อัตรานาทีเพิ่ม $0.08 ต่อนาทีที่เชื่อมต่อ หรือ $0.80 ต่อ 10 นาที บวกค่าโทเคน เหมาะสำหรับวัดว่าคุณภาพการสนทนาคุ้มกับต้นทุนที่สูงขึ้นหรือไม่</p>
+          <p class="sources"><a href="https://elevenlabs.io/docs/overview/capabilities/eleven-realtime">โมเดลและภาษา</a> · <a href="https://elevenlabs.io/pricing/api">ราคา ElevenAPI</a></p>
+        </article>
+        <article class="card">
+          <h3>Soniox STT → โมเดลข้อความ → TTS · คุมบทและต้นทุน</h3>
+          <p>เริ่มจาก GPT-6 Luna หรือ Claude Haiku 5.5 สำหรับกำกับบทลูกค้า ทดสอบอ่านบทเดียวกันด้วย Paxa TTS Flash v2 ($0.01 ต่อ 1,000 อักขระ) และ Eleven v4 Turbo ($0.04 ต่อ 1,000 อักขระ) Soniox TTS เป็นอีกตัวเทียบที่คิดประมาณ $0.70 ต่อชั่วโมงเสียงที่สร้าง วัดเวลารวมและการหยุดเสียงเมื่อถูกพูดแทรก</p>
+          <p class="sources"><a href="https://docs.soniox.com/demo-apps/soniox-voice-agent">ตัวอย่างการต่อ STT และ TTS</a> · <a href="https://paxalabs.com/text-to-speech">Paxa TTS</a> · <a href="https://elevenlabs.io/docs/overview/models#eleven-v4-turbo">Eleven v4 Turbo</a> · <a href="https://elevenlabs.io/pricing/api">ราคา ElevenAPI</a> · <a href="https://soniox.com/pricing">ราคา Soniox</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="transcription-models">
+      <h2 id="transcription-models">ถอดเสียงจากสายจริง</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Soniox <code>stt-rt-v6</code> · ตัวหลักรอบ 2</h3>
+          <p>ส่งไมค์และเสียงออก Windows คนละสตรีม แสดงข้อความระหว่างพูดและฉบับยืนยันบนไทม์ไลน์เดิม ใช้คำใบ้สำหรับชื่อและศัพท์เฉพาะ ประมาณ $0.24 ต่อชั่วโมงเมื่อเปิดครบสองสตรีม</p>
+          <p class="sources"><a href="https://docs.soniox.com/stt/rt/real-time-transcription">คู่มือถอดสด</a> · <a href="https://soniox.com/pricing">ราคา</a></p>
+        </article>
+        <article class="card">
+          <h3>ElevenLabs Scribe v3 Live · คู่เทียบหลัก</h3>
+          <p>สตรีมข้อความสด มีเวลาระดับคำและโหมดสลับภาษากลางประโยค ราคา $0.22 ต่อชั่วโมงเสียง หรือ $0.44 ต่อชั่วโมงสองฝั่ง ก่อนค่าใช้ฟีเจอร์เสริม</p>
+          <p class="sources"><a href="https://elevenlabs.io/docs/overview/models#scribe-v3-live">คู่มือ Scribe v3 Live</a> · <a href="https://elevenlabs.io/pricing/api">ราคา</a></p>
+        </article>
+        <article class="card">
+          <h3>Paxa Transcribe Streaming · คู่เทียบภาษาไทย</h3>
+          <p>รองรับไทย อังกฤษ และจีนกลาง รวมการสลับภาษากลางประโยค โหมด Standard ราคา $0.25 ต่อชั่วโมงเสียง หรือ $0.50 ต่อชั่วโมงสองฝั่ง รุ่น Streaming ได้ 13.34% อักขระผิดแบบถ่วงน้ำหนักใน Thai ASR Leaderboard วันที่ 16 ธันวาคม 2026 ตามที่ iApp รายงาน ผู้พัฒนา Paxa ร่วมดูแลบอร์ด</p>
+          <p class="sources"><a href="https://paxalabs.com/docs/speech-to-text/streaming">คู่มือสตรีม</a> · <a href="https://paxalabs.com/pricing">ราคา</a> · <a href="https://iapp.co.th/en/blog/chinda-asr-pro-v2p11">ผลบนชุดทดสอบภาษาไทย</a></p>
+        </article>
+        <article class="card">
+          <h3>Deepgram Nova-3 Multilingual · คู่เทียบเพิ่มเติม</h3>
+          <p>รองรับภาษาไทยในโหมดหลายภาษา ราคาแบบจ่ายตามการใช้ประมาณ $0.70 ต่อชั่วโมงสองฝั่ง</p>
+          <p class="sources"><a href="https://developers.deepgram.com/docs/models-languages-overview">ภาษาที่รองรับ</a> · <a href="https://deepgram.com/pricing">ราคา</a></p>
+        </article>
+        <article class="card">
+          <h3>OpenAI <code>gpt-live-transcribe</code> · ตัวอ้างอิง</h3>
+          <p>ส่งเสียงชุดเดียวกันแยกสองฝั่งเพื่อเทียบชื่อ ตัวเลข ภาษาไทยปนอังกฤษ และเวลาที่ข้อความปรากฏ ราคา $2.04 ต่อชั่วโมงเมื่อส่งเสียงเต็มเวลาทั้งสองฝั่ง</p>
+          <p class="sources"><a href="https://developers.openai.com/api/docs/guides/realtime-transcription">คู่มือถอดสด</a> · <a href="https://developers.openai.com/api/docs/models/gpt-live-transcribe">ราคา</a></p>
+        </article>
+        <article class="card">
+          <h3>Google Gemini Transcribe Live 1 · ติดตามผลภาษาไทย</h3>
+          <p>ประมาณ $0.76 ต่อชั่วโมงสองฝั่งตามอัตราเฉลี่ยที่ Google ประเมิน Developer API ระบุภาษาไทยในรายการภาษา จำกัดสตรีมต่อเนื่องไว้ 10 นาที และไม่มีเวลาระดับคำ ส่วนเอกสาร Google Cloud ระบุภาษาไทยเป็น Experimental</p>
+          <p class="sources"><a href="https://aistudio.google.com/docs/models/gemini-transcribe-live-1">ข้อจำกัดของ Developer API</a> · <a href="https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1">สถานะภาษาไทยบน Google Cloud</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1">ราคา</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="unit-cost">
+      <h2 id="unit-cost">ต้นทุนต่อการใช้งาน</h2>
+      <div class="card">
+        <ul>
+          <li><strong>ถอดเสียง</strong> คิดตามนาทีสนทนาที่เปิดถอดสองฝั่ง ต้นทุน API โดยประมาณของ Soniox คือ $0.004 ต่อนาที เทียบกับ Scribe v3 Live ที่ $0.0073 ต่อนาที ก่อนฟีเจอร์เสริม</li>
+          <li><strong>Role Play</strong> คิดตามเวลาซ้อมและเก็บต้นทุนจริงต่อรอบ สำหรับรอบ 10 นาที Omnio ราคา $0.40 ภายในโควตาข้อความ ส่วน Eleven Realtime v1 Mini ในนาทีที่ใช้เกินโควตาเริ่มที่ $0.80 บวกโทเคน Gemini Live 1 มีค่าเสียงใหม่ราว $0.14 ถ้าส่งเสียงเข้า 10 นาทีและ AI พูด 5 นาที โดยต้องรวมโทเคนข้อความและการประมวลผลบริบทตามการใช้งานจริง</li>
+          <li><strong>ราคาขาย</strong> ใช้ต้นทุนแปรผันรวมต่อหน่วยหารด้วยหนึ่งลบอัตรากำไรขั้นต้นเป้าหมาย ตัวอย่างเป้าหมาย 75% และต้นทุนรวม $0.50 ต่อรอบ ให้ราคาขั้นต่ำ $2.00 ต่อรอบ รวมค่าโมเดลประเมินผล พื้นที่เก็บข้อมูล ค่ารับชำระ และโทรศัพท์เมื่อใช้งานจริงในการคำนวณ</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="evaluation">
+      <h2 id="evaluation">เกณฑ์เลือกรุ่นสำหรับ SaaS</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Role Play</strong> ใช้โจทย์เดียวกันทุกโมเดล วัดการรักษาบทลูกค้า ความเป็นธรรมชาติของภาษาไทย เวลาจากพูดจบถึงเสียงตอบ การหยุดเมื่อถูกพูดแทรก และต้นทุนต่อรอบ</li>
+          <li><strong>ถอดเสียง</strong> เทียบจากเสียงชุดเดียวกันและให้คะแนนแต่ละแทร็ก วัดความถูกต้องของชื่อและตัวเลข ข้อความขึ้นผิดฝั่ง ข้อความหาย และเวลาแสดงผล</li>
+          <li><strong>การใช้งานจริง</strong> ให้ผู้ใช้เลือกเริ่มและหยุดโดยเห็นสถานะชัดเจน แจ้งคู่สนทนาก่อนเปิดใช้ในสายจริง แสดงว่าแหล่งเสียง Windows รับจากแอปใด และกำหนดสิทธิ์เข้าถึง ระยะเวลาเก็บข้อมูล และโควตาตามทีม</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

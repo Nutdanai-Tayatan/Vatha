@@ -1,0 +1,9 @@
+aiohttp
+faster-whisper
+numpy
+psutil
+scipy
+sounddevice
+pillow
+pycaw
+pystray

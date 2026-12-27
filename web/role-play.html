@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Role Play · Vatha</title>
+  <link rel="stylesheet" href="/voice-agent.css">
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a class="brand" href="/">Vatha</a>
+      <nav aria-label="เมนู"><a href="/">ชุดทดสอบ</a><a href="/#research">Research</a></nav>
+    </header>
+    <h1>AI Role Play</h1>
+    <p class="intro">ซ้อมคุยกับลูกค้าจำลองเป็นภาษาไทยก่อนลงสายจริง เลือกสถานการณ์เพื่อดูบทของลูกค้าและเป้าหมายการซ้อม</p>
+    <section class="section card primary" aria-labelledby="practice">
+      <h2 id="practice">เริ่มซ้อมด้วยเสียง</h2>
+      <div class="practice-controls">
+        <label>โมเดล
+          <select id="voice-model">
+            <option value="gemini">Gemini Live 1 · Google AI Studio Free Tier</option>
+            <option value="omnio">Soniox Omnio v1 · เสียค่า API</option>
+          </select>
+        </label>
+        <label>สถานการณ์
+          <select id="scenario">
+            <option value="new">เปิดสายกับลูกค้าใหม่</option>
+            <option value="price">รับมือข้อโต้แย้งเรื่องราคา</option>
+            <option value="follow-up">ติดตามหลังส่งข้อเสนอ</option>
+          </select>
+        </label>
+        <button id="start-practice" type="button" disabled>เริ่มซ้อม</button>
+        <button id="stop-practice" type="button" disabled>จบรอบ</button>
+      </div>
+      <p id="practice-status" role="status">กำลังโหลดระบบ Role Play…</p>
+      <p id="practice-privacy">ใช้ข้อมูลสมมติระหว่างซ้อม · ระบบส่งเสียงไมค์ให้โมเดลที่เลือกเมื่อเริ่ม</p>
+      <p class="sources"><a href="https://aistudio.google.com/api-keys" target="_blank" rel="noreferrer">Google AI Studio API keys</a> · <a href="https://console.soniox.com/" target="_blank" rel="noreferrer">Soniox API keys และ Billing</a></p>
+    </section>
+    <section class="section card" aria-labelledby="practice-transcript">
+      <h2 id="practice-transcript">บทสนทนารอบนี้</h2>
+      <ol id="practice-turns"></ol>
+      <p id="practice-draft"></p>
+    </section>
+    <section class="section" aria-labelledby="scenarios">
+      <h2 id="scenarios">สถานการณ์ซ้อม</h2>
+      <div class="stack">
+        <details class="card" open>
+          <summary>เปิดสายกับลูกค้าใหม่</summary>
+          <p><strong>บทลูกค้า</strong> สนใจบริการ แต่มีเวลาคุยไม่เกินห้านาทีและยังไม่แน่ใจว่าต้องการอะไร</p>
+          <p><strong>เป้าหมาย</strong> เปิดสายให้กระชับ ถามให้เข้าใจความต้องการ และตกลงขั้นตอนถัดไป</p>
+        </details>
+        <details class="card">
+          <summary>รับมือข้อโต้แย้งเรื่องราคา</summary>
+          <p><strong>บทลูกค้า</strong> ได้ใบเสนอราคาจากอีกเจ้าและถามว่าทำไมราคาของเราสูงกว่า</p>
+          <p><strong>เป้าหมาย</strong> ถามว่าลูกค้าใช้เกณฑ์อะไรเทียบ อธิบายสิ่งที่รวมอยู่ในราคา และเสนอทางเลือกที่เหมาะกับงบ</p>
+        </details>
+        <details class="card">
+          <summary>ติดตามหลังส่งข้อเสนอ</summary>
+          <p><strong>บทลูกค้า</strong> อ่านข้อเสนอแล้ว แต่ต้องปรึกษาทีมและยังตอบวันตัดสินใจไม่ได้</p>
+          <p><strong>เป้าหมาย</strong> หาประเด็นที่ทีมยังต้องการคำตอบ และตกลงวันติดตามที่ทั้งสองฝ่ายสะดวก</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <script src="/role-play.js" defer
+    onerror="document.getElementById('practice-status').textContent = 'โหลดระบบ Role Play ไม่ได้ · เปิดหน้าจากเซิร์ฟเวอร์ Vatha รุ่นล่าสุด'"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node scripts/build-hosted.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/history/config", "destination": "/history-config.json" },
+    { "source": "/history", "destination": "/history.html" },
+    { "source": "/research/saas-ref", "destination": "/saas-ref.html" },
+    { "source": "/research", "destination": "/research.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    },
+    {
+      "source": "/history/config",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    }
+  ]
+}

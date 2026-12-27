@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>บทสนทนาสด · Vatha</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f5f2; color: #182d28; font: 16px/1.55 "Leelawadee UI", system-ui, sans-serif; }
+    main { width: min(100% - 32px, 960px); margin: 0 auto; padding: 24px 0 42px; }
+    nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+    nav strong { font: 750 22px system-ui, sans-serif; }
+    a { color: #285c51; overflow-wrap: anywhere; text-underline-offset: 3px; }
+    h1 { font-size: clamp(29px, 6vw, 43px); margin: 21px 0 0; line-height: 1.25; }
+    h2 { margin: 0; font-size: 18px; }
+    p { margin: 5px 0; }
+    .muted { color: #456158; }
+    .panel { background: #fff; border: 1px solid #d9e3dd; border-radius: 14px; padding: 15px; }
+    .setup { margin: 15px 0 10px; }
+    .controls { display: flex; align-items: end; flex-wrap: wrap; gap: 8px; }
+    .controls label { min-width: 0; max-width: 100%; font-weight: 650; }
+    .language-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 5px 12px; margin-top: 10px; }
+    .language-controls label { font-weight: 650; }
+    select, button { font: inherit; color: inherit; background: white; border: 1px solid #9bb2a7; border-radius: 8px; padding: 6px 12px; }
+    select { display: block; max-width: min(346px, 100%); min-height: 40px; margin-top: 3px; }
+    button { cursor: pointer; min-height: 40px; font-weight: 650; }
+    button:disabled { cursor: default; opacity: .48; }
+    .primary { background: #245949; color: white; border-color: #245949; }
+    .primary:hover:enabled { background: #174637; }
+    .signal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .signal { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; }
+    .signal meter { width: 100%; }
+    .signal p { grid-column: 1 / -1; margin: 0; }
+    .timeline { margin-top: 10px; }
+    .timeline header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px; }
+    #list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+    .turn { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding: 8px 10px; background: #f1f6f2; border-left: 3px solid #3e826a; border-radius: 8px; }
+    .turn.output { background: #f1f5fa; border-color: #4b7099; }
+    .turn p { overflow-wrap: anywhere; }
+    .turn time { font: 600 13px/1.7 Consolas, monospace; }
+    .turn-head { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 9px; }
+    .play { font-size: 13px; min-height: 27px; padding: 2px 7px; }
+    .draft, .turn-status { color: #465f57; }
+    .turn-status { font-size: 14px; }
+    #player-box { margin-top: 11px; }
+    audio { display: block; width: min(430px, 100%); }
+    :focus-visible { outline: 2px solid #2d8a70; outline-offset: 2px; }
+    @media (max-width: 630px) {
+      .signal-grid { grid-template-columns: 1fr; }
+      .turn { grid-template-columns: 61px minmax(0, 1fr); gap: 6px; }
+    }
+  </style>
+  <script src="/conversation.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Vatha"><strong>Vatha</strong><a href="/">กลับชุดทดสอบ</a></nav>
+    <h1>บทสนทนาสด</h1>
+    <p class="muted">ถอดเสียงจากไมค์และเสียงทั้งหมดที่ Windows เล่นออก แล้วเรียงตามเวลาที่รับเสียง</p>
+    <section class="panel setup" aria-label="ตั้งค่าการถอดเสียง">
+      <div class="controls">
+        <label>โมเดลถอดเสียง
+          <select id="engine">
+            <option value="web">Web Speech</option>
+            <option value="soniox">Soniox stt-rt-v6</option>
+          </select>
+        </label>
+        <label>ไมโครโฟน <select id="microphone"><option value="">กำลังค้นหาไมค์…</option></select></label>
+        <button type="button" id="refresh">ค้นหาไมค์ใหม่</button>
+        <button type="button" class="primary" id="start" disabled>เริ่มถอดสดสองฝั่ง</button>
+        <button type="button" id="stop" disabled>หยุด</button>
+      </div>
+      <div class="language-controls">
+        <label>ภาษาสนทนา
+          <select id="language">
+            <option value="th-TH">ไทย</option>
+            <option value="en-US">English</option>
+          </select>
+        </label>
+        <label>ภาษาเสียงออก Windows
+          <select id="output-language">
+            <option value="">ตามภาษาสนทนา</option>
+            <option value="th-TH">ไทย</option>
+            <option value="en-US">English</option>
+          </select>
+        </label>
+        <p class="muted" id="language-note">เปลี่ยนภาษาได้ระหว่างรอบ มีผลตั้งแต่ช่วงพูดถัดไป</p>
+      </div>
+      <p id="status" role="status">กำลังค้นหาไมโครโฟน…</p>
+      <p class="muted" id="provider-note">Web Speech ของเบราว์เซอร์อาจส่งเสียงไปประมวลผลเมื่อกดเริ่ม</p>
+      <p id="soniox-setup" hidden><a href="https://console.soniox.com/" target="_blank" rel="noreferrer">จัดการ API key และ Billing ใน Soniox Console</a></p>
+    </section>
+    <div class="signal-grid" aria-label="ระดับเสียงแต่ละฝั่ง">
+      <section class="panel signal"><h2>ไมโครโฟน</h2><meter id="meter-0" min="0" max=".12" value="0" aria-label="ระดับเสียงไมค์"></meter><p class="muted" id="track-0">รอเริ่ม</p></section>
+      <section class="panel signal"><h2>เสียงออก Windows</h2><meter id="meter-1" min="0" max=".12" value="0" aria-label="ระดับเสียงออก Windows"></meter><p class="muted" id="track-1">รวมเสียงจากทุกแอปที่เล่นพร้อมกัน</p></section>
+    </div>
+    <section class="panel timeline" aria-label="บทสนทนาตามเวลา">
+      <header><h2>ไทม์ไลน์บทสนทนา</h2><span class="muted">เวลาอ้างจากจังหวะที่ Vatha รับเสียง</span></header>
+      <p class="muted" id="empty">พูดใส่ไมค์หรือเปิดเสียงพูดจากแอปใดก็ได้</p>
+      <ol id="list"></ol>
+      <div id="player-box" hidden><p class="muted" id="player-title"></p><audio id="player" controls aria-label="ฟังเสียงต้นฉบับของช่วงที่เลือก"></audio></div>
+    </section>
+  </main>
+</body>
+</html>

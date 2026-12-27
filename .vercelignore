@@ -1,0 +1,12 @@
+.git/
+.venv/
+.vercel/
+__pycache__/
+models/
+dist/
+*.log
+.env
+.env.*
+desktop-settings.json
+desktop-settings.tmp
+supabase/project.json

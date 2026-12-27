@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Vatha Local Meet Audio",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabCapture", "offscreen", "activeTab"],
+  "host_permissions": ["http://127.0.0.1:38731/*"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_popup": "popup.html"}
+}
