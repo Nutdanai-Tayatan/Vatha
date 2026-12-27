@@ -54,16 +54,24 @@ function showCalls(calls) {
   for (const call of calls) {
     const node = ui("call").content.cloneNode(true);
     node.querySelector("summary").textContent = timeFormat.format(new Date(call.started_at)) + " · " + duration(call.duration_ms);
-    node.querySelector(".call-meta").textContent = "Soniox stt-rt-v6" +
+    const android = call.source === "android";
+    node.querySelector(".call-meta").textContent = android ? "Android · บันทึกเสียงสองแทร็ก" : "Soniox stt-rt-v6" +
       (call.transcript_status === "partial" ? " · ถอดข้อความได้บางส่วน" : "");
     const transcript = node.querySelector(".transcript");
+    transcript.hidden = android;
+    if (android) {
+      const media = node.querySelector('[data-track="windows"]');
+      media.dataset.track = "media";
+      media.textContent = "เปิดเสียงสื่อ Android";
+      media.nextElementSibling.setAttribute("aria-label", "เสียงสื่อ Android");
+    }
     for (const segment of call.segments) {
       const line = document.createElement("li");
       const track = segment.track === "mic" ? "ไมค์" : "เสียงออก Windows";
       line.textContent = `${duration(segment.start_ms)} · ${track} · ${segment.text}`;
       transcript.append(line);
     }
-    if (!transcript.children.length) {
+    if (!android && !transcript.children.length) {
       const empty = document.createElement("li");
       empty.textContent = "ไม่มีข้อความถอดเสียงในรอบนี้";
       transcript.append(empty);
@@ -77,7 +85,8 @@ function showCalls(calls) {
 
 async function loadAudio(button, call) {
   const audio = button.nextElementSibling;
-  const path = [call.workspace_id, call.owner_id, call.id, button.dataset.track + ".ogg"].map(encodeURIComponent).join("/");
+  const extension = call.source === "android" ? ".wav" : ".ogg";
+  const path = [call.workspace_id, call.owner_id, call.id, button.dataset.track + extension].map(encodeURIComponent).join("/");
   const label = button.textContent;
   button.disabled = true;
   button.textContent = "กำลังโหลด…";
@@ -110,7 +119,7 @@ async function loadCalls() {
   try {
     await refreshSession();
     const current = login;
-    const calls = await request("/rest/v1/vatha_calls?status=eq.ready&select=id,workspace_id,owner_id,started_at,duration_ms,transcript_status,segments&order=started_at.desc&limit=30");
+    const calls = await request("/rest/v1/vatha_calls?status=eq.ready&select=id,workspace_id,owner_id,started_at,duration_ms,source,transcript_status,segments&order=started_at.desc&limit=30");
     if (login !== current) return;
     showCalls(calls);
     note.textContent = calls.length ? `สายล่าสุด ${calls.length} รายการ` : "ยังไม่มีสายที่บันทึกครบใน Vatha";

@@ -13,6 +13,9 @@ if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.url ?? "") ||
 }
 
 await mkdir(output, { recursive: true });
+await mkdir(new URL("downloads/", output), { recursive: true });
+await copyFile(new URL("web/downloads/vatha-android-recorder.apk", root),
+  new URL("downloads/vatha-android-recorder.apk", output));
 for (const name of [
   "history.html", "history.js", "mobile-audio.html", "mobile-audio.js", "mobile-sample.mp3",
   "mobile-call.html", "mobile-call.js", "mobile-call-signaling.js",
