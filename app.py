@@ -257,6 +257,9 @@ class Server:
     async def saas_ref_page(self, _request):
         return web.FileResponse(ROOT / "web" / "saas-ref.html")
 
+    async def mobile_ux_research_page(self, _request):
+        return web.FileResponse(ROOT / "web" / "mobile-ux.html")
+
     async def history_page(self, _request):
         return web.FileResponse(ROOT / "web" / "history.html")
 
@@ -577,6 +580,7 @@ if __name__ == "__main__":
                     web.get("/cloud-audio/status", availability),
                     web.get("/research", server.research_page),
                     web.get("/research/saas-ref", server.saas_ref_page),
+                    web.get("/research/mobile-ux", server.mobile_ux_research_page),
                     web.get("/history", server.history_page),
                     web.get("/history.js", server.history_script),
                     web.get("/history/config", server.history_config),

@@ -66,6 +66,17 @@ code { overflow-wrap: anywhere; }
 .priority-recommended { color: #28496a; background: #e7eff8; }
 .priority-specific { color: #4c5854; background: #eef1ef; }
 .reference-scroll-hint { display: none; color: var(--muted); }
+.mobile-ux-table table { min-width: 640px; }
+.mobile-ux-table thead th:nth-child(4) { text-align: left; }
+.mobile-ux-table tbody th[scope="rowgroup"] { background: #f0f5f1; }
+.mobile-ux-table tbody th[scope="row"] { min-width: 112px; }
+.mobile-ux-table td:last-child { min-width: 130px; }
+.mobile-ux-table td:last-child a { display: inline-block; }
+@media (max-width: 680px) {
+  .mobile-ux-table :is(thead th:first-child, tbody th[scope="row"]) { position: sticky; left: 0; }
+  .mobile-ux-table thead th:first-child { background: #e0eee6; }
+  .mobile-ux-table tbody th[scope="row"] { background: var(--paper); }
+}
 @media (max-width: 1000px) {
   .reference-scroll-hint { display: block; }
 }

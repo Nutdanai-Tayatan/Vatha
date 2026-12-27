@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile UX Research · Vatha</title>
+  <link rel="stylesheet" href="/voice-agent.css">
+</head>
+<body>
+  <main class="saas-reference-page">
+    <header class="masthead">
+      <a class="brand" href="/">Vatha</a>
+      <nav aria-label="เมนู"><a href="/#research">Research</a><a href="/research">AI Model Research</a><a href="/research/saas-ref">SaaS Ref</a></nav>
+    </header>
+    <h1>Mobile UX Research</h1>
+    <p class="intro">เลือกต้นแบบตามงานที่ผู้ใช้ต้องทำบนมือถือ แต่ละรายการมีขั้นตอนสั้น ๆ และลิงก์ไปยังคู่มือของผู้ให้บริการ</p>
+
+    <section class="section card primary" aria-labelledby="mobile-ux-shortlist">
+      <h2 id="mobile-ux-shortlist">ต้นแบบที่ควรเปิดดูก่อน</h2>
+      <p><a href="#ux-otter">Otter</a> สำหรับนำเข้าไฟล์จากสายเดิม · <a href="#ux-gong-review">Gong</a> สำหรับทบทวนและให้ฟีดแบ็ก · <a href="#ux-fireflies">Fireflies</a> สำหรับเริ่มจดเสียงทันที · <a href="#ux-second-nature">Second Nature</a> สำหรับซ้อมก่อนคุยจริง</p>
+    </section>
+
+    <section class="section" aria-labelledby="mobile-ux-comparison">
+      <h2 id="mobile-ux-comparison">เทียบวิธีใช้บนมือถือ</h2>
+      <nav aria-label="ข้ามไปยังประเภทการใช้งาน">
+        <p><a href="#ux-after-call">นำเข้าและทบทวนสาย</a> · <a href="#ux-notes">จดเสียงและประชุม</a> · <a href="#ux-practice">ซ้อมกับ AI</a> · <a href="#ux-dialer">โทรออก</a> · <a href="#ux-accessories">อุปกรณ์เสริม</a></p>
+      </nav>
+      <p class="sources reference-scroll-hint">เลื่อนตารางด้านข้างเพื่อดูจุดที่น่าหยิบมาใช้และคู่มือ</p>
+      <div class="reference-table mobile-ux-table" role="region" aria-labelledby="mobile-ux-comparison" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">ผลิตภัณฑ์</th><th scope="col">ผู้ใช้ทำอะไรบนมือถือ</th><th scope="col">จุดที่น่าหยิบมาใช้ใน Vatha</th><th scope="col">คู่มือ</th></tr>
+          </thead>
+          <tbody id="ux-after-call">
+            <tr><th scope="rowgroup" colspan="4">นำเข้าและทบทวนสาย</th></tr>
+            <tr id="ux-otter">
+              <th scope="row"><a href="https://otter.ai/">Otter</a><small>iOS และ Android</small></th>
+              <td>บันทึกสายจากแอปโทรศัพท์ที่รองรับ วางสายแล้วเปิดไฟล์เสียง กดแชร์ไป Otter แล้วกด Import</td>
+              <td>รับไฟล์ผ่านเมนูแชร์ของเครื่อง และพาไปดูบทถอดกับสรุปในงานเดียวกัน</td>
+              <td><a href="https://help.otter.ai/hc/en-us/articles/37814850589975-Record-and-transcribe-a-phone-call">วิธีนำเข้าเสียงสาย</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://line.me/th/">LINE Labs</a><small>iOS และ Android ในไทย</small></th>
+              <td>เปิดฟีเจอร์ครั้งแรกใน LINE Labs แล้วกดบันทึกในสาย 1:1 หลังจบเปิดหรือดาวน์โหลดเสียงจาก Keep Memo</td>
+              <td>ปุ่มบันทึกอยู่ในหน้าสายและแจ้งคู่สนทนา ใช้เป็นกรณีต้นทางสำหรับนำไฟล์เข้า Vatha หลังจบ</td>
+              <td><a href="https://help.line.me/line/smartphone?contentId=200003130&amp;lang=th">วิธีบันทึกและโหลดไฟล์</a></td>
+            </tr>
+            <tr id="ux-gong-review">
+              <th scope="row"><a href="https://www.gong.io/">Gong Mobile</a><small>iOS และ Android</small></th>
+              <td>เปิดรายการสาย ลากแทร็กของคนพูดไปช่วงที่ต้องการ แล้วพิมพ์หรืออัดเสียงฟีดแบ็กตรงช่วงนั้น</td>
+              <td>ผูกคะแนนหรือฟีดแบ็กกับช่วงเสียง ให้หัวหน้าตรวจและโค้ชงานจากมือถือได้</td>
+              <td><a href="https://help.gong.io/docs/review-calls-on-the-go">วิธีทบทวนสายบนมือถือ</a></td>
+            </tr>
+          </tbody>
+          <tbody id="ux-notes">
+            <tr><th scope="rowgroup" colspan="4">จดเสียงและประชุม</th></tr>
+            <tr id="ux-fireflies">
+              <th scope="row"><a href="https://fireflies.ai/">Fireflies</a><small>iOS และ Android</small></th>
+              <td>กดปุ่มอัดจากหน้าหลักสำหรับคุยต่อหน้า หรือส่งผู้ช่วยเข้าประชุมออนไลน์จากแอปมือถือเมื่อมีลิงก์ประชุม</td>
+              <td>มีปุ่มเริ่มทันทีสำหรับไมค์ กับทางเลือกเข้าประชุมที่เห็นแหล่งเสียงชัดเจน</td>
+              <td><a href="https://guide.fireflies.ai/articles/4565146696-how-to-transcribe-offline-meetings-using-fireflies-mobile-app">วิธีจดเสียง</a><br><a href="https://guide.fireflies.ai/articles/7321391673-how-to-add-fireflies-to-a-live-meeting-via-the-fireflies-mobile-app">วิธีส่งผู้ช่วยเข้าประชุม</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://fathom.video/">Fathom</a><small>แอป iOS</small></th>
+              <td>กดอัดการสนทนาต่อหน้าจากไมค์มือถือ จบแล้วเปิดบทถอด สรุป และสิ่งที่ต้องทำจากประวัติเดียวกับบนเว็บ</td>
+              <td>จบการจดเสียงกับการดูผลในบัญชีเดียว และกลับมาดูจากคอมได้</td>
+              <td><a href="https://help.fathom.video/en/articles/13926529">วิธีใช้ Fathom บน iOS</a></td>
+            </tr>
+          </tbody>
+          <tbody id="ux-practice">
+            <tr><th scope="rowgroup" colspan="4">ซ้อมกับ AI</th></tr>
+            <tr id="ux-second-nature">
+              <th scope="row"><a href="https://secondnature.ai/">Second Nature</a><small>Role Play บนมือถือ</small></th>
+              <td>เปิดโจทย์ของทีมบนมือถือ ซ้อมบทสนทนากับคู่ซ้อม AI แล้วดูผลประเมิน</td>
+              <td>พาผู้ใช้จากโจทย์ไปเริ่มพูดและดูผลได้ในรอบเดียว</td>
+              <td><a href="https://secondnature.ai/blog/second-nature-q1-2026-product-updates-ai-sales-training-news-and-highlights/">Role-Plays on Mobile</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://yoodli.ai/">Yoodli</a><small>Role Play บนเว็บ</small></th>
+              <td>เลือกสถานการณ์ อนุญาตไมค์ คุยกับ AI แล้วเปิดผลวิเคราะห์ หน้าซ้อมบนมือถือป้องกันการล็อกจออัตโนมัติระหว่างรอบ</td>
+              <td>ขั้นตอนเตรียมไมค์และการใช้งานมือถือระหว่างซ้อม</td>
+              <td><a href="https://support.yoodli.ai/en/articles/9550465-practice-with-yoodli">วิธีเริ่มซ้อม</a><br><a href="https://support.yoodli.ai/en/articles/9048809-yoodli-release-notes">รายละเอียดมือถือ</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.mindtickle.com/">Mindtickle</a><small>แอปฝึกทีมภาคสนาม</small></th>
+              <td>พนักงานเปิดแอปก่อนพบลูกค้าเพื่อดูเนื้อหาฝึก ซ้อม pitch และรับฟีดแบ็กจาก AI Role Play</td>
+              <td>จัดงานฝึกสั้นตามจังหวะทำงานจริงของพนักงานที่อยู่นอกสำนักงาน</td>
+              <td><a href="https://www.mindtickle.com/blog/sales-and-revenue-enablement-app/">วิธีฝึกบนมือถือ</a></td>
+            </tr>
+          </tbody>
+          <tbody id="ux-dialer">
+            <tr><th scope="rowgroup" colspan="4">โทรออกไปยังเบอร์จริง</th></tr>
+            <tr>
+              <th scope="row"><a href="https://www.granola.ai/">Granola</a><small>iOS และ Android</small></th>
+              <td>ยืนยันเบอร์ครั้งแรก จากนั้นกดไอคอนโทร เลือกรายชื่อหรือกดเบอร์ ลูกค้ารับสายปกติ วางสายแล้วเปิดโน้ตสรุป</td>
+              <td>แป้นโทรออกที่เรียบง่ายพร้อมโน้ตหลังคุย คู่มือยังไม่มีไทยในรายชื่อปลายทางที่รองรับ</td>
+              <td><a href="https://docs.granola.ai/help-center/ios/phone-calls">วิธีตั้งเบอร์และโทร</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://aircall.io/">Aircall</a><small>iOS และ Android</small></th>
+              <td>ใน Workspace กดแป้นโทร เลือกสายธุรกิจที่จะใช้ แล้วกรอกเบอร์หรือค้นหารายชื่อ</td>
+              <td>แสดงเบอร์ที่โทรออกให้ชัดก่อนกดโทร และรวมประวัติการติดต่อกับลูกค้าตามรายชื่อ</td>
+              <td><a href="https://support.aircall.io/en-gb/articles/10375396094493">วิธีใช้แอป Aircall</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.gong.io/">Gong Connect</a><small>แป้นโทรใน Gong Engage</small></th>
+              <td>ตั้งค่าเบอร์และเปิด <span lang="en">Make a call</span> จากมือถือ สายที่โทรด้วย Gong เข้าประวัติและถูกวิเคราะห์อัตโนมัติ</td>
+              <td>ต่อจากการกดโทรไปยังประวัติและการทบทวนสายโดยไม่ต้องส่งไฟล์เอง</td>
+              <td><a href="https://help.gong.io/docs/capture-mobile-calls-with-gong-connect">วิธีโทรและเก็บสาย</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.dubber.net/">Dubber + Optus</a><small>ซิมธุรกิจที่เปิดบริการ</small></th>
+              <td>พนักงานโทรจากแอปโทรศัพท์เดิม หลังองค์กรเปิดบันทึกบนเบอร์ที่รองรับ เครือข่ายส่งข้อมูลสายเข้า Dubber</td>
+              <td>ต้นแบบสำหรับรักษา UX โทรจากซิมเดิม เมื่อมีพาร์ทเนอร์เครือข่ายรองรับ</td>
+              <td><a href="https://www.dubber.net/marketplace-optus-mobile/">วิธีทำงานบนเครือข่าย Optus</a></td>
+            </tr>
+          </tbody>
+          <tbody id="ux-accessories">
+            <tr><th scope="rowgroup" colspan="4">จับเสียงผ่านอุปกรณ์เสริม</th></tr>
+            <tr>
+              <th scope="row"><a href="https://www.plaud.ai/">Plaud One</a><small>หูฟัง Bluetooth</small></th>
+              <td>เชื่อมหูฟังกับมือถือ โทรหรือประชุมตามปกติผ่านหูฟัง แล้วเริ่มบันทึกจากอุปกรณ์</td>
+              <td>ตัวอย่างการจับเสียงที่วิ่งผ่านหูฟังโดยยังใช้แอปโทรเดิม</td>
+              <td><a href="https://support.plaud.ai/hc/en-us/articles/63149613260825-Using-Plaud-One-for-phone-calls">วิธีใช้หูฟังกับสายโทร</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://store.viaim.ai/products/viaim-recdot">viaim RecDot</a><small>หูฟัง Bluetooth</small></th>
+              <td>ใช้หูฟังรับสายหรือประชุม แล้วเลือก Call Recording ในแอปเพื่อบันทึกและดูข้อความ</td>
+              <td>ตัวอย่างการแยกโหมดสายสนทนากับโหมดอัดการคุยต่อหน้า</td>
+              <td><a href="https://store.viaim.ai/blogs/user-guide/recording-guide-to-viaim-earbuds">วิธีบันทึกสายและประชุม</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.notta.ai/">Notta Memo</a><small>เครื่องบันทึกติดมือถือ</small></th>
+              <td>ติดเครื่องบันทึกกับมือถือ เลือกโหมดอัดสายแล้วกดบันทึก ไฟล์ซิงก์เข้าแอป Notta</td>
+              <td>ตัวอย่างปุ่มเริ่มจากอุปกรณ์และการส่งผลเข้าแอปเมื่อพร้อม</td>
+              <td><a href="https://support.notta.ai/hc/en-us/articles/38281365010715-Switch-recording-modes-and-start-recording-on-Notta-Memo">วิธีเลือกโหมดและเริ่มอัด</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sources">อ้างอิงจากเอกสารผลิตภัณฑ์ที่ตรวจเมื่อ <time datetime="2026-12-27">27 ธันวาคม 2026</time> ดูข้อจำกัดระบบและต้นทุนใน <a href="/research/saas-ref#mobile-capture">งานวิจัยการจับเสียงบนมือถือ</a></p>
+    </section>
+  </main>
+</body>
+</html>

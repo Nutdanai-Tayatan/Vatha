@@ -11,6 +11,7 @@
     { "source": "/history/config", "destination": "/history-config.json" },
     { "source": "/history", "destination": "/history.html" },
     { "source": "/research/saas-ref", "destination": "/saas-ref.html" },
+    { "source": "/research/mobile-ux", "destination": "/mobile-ux.html" },
     { "source": "/research", "destination": "/research.html" }
   ],
   "headers": [

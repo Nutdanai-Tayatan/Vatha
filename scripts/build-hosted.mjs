@@ -17,6 +17,7 @@ for (const name of [
   "history.html", "history.js", "mobile-audio.html", "mobile-audio.js", "mobile-sample.mp3",
   "mobile-call.html", "mobile-call.js", "mobile-call-signaling.js",
   "mobile-stt.js", "mobile-stt-pcm.js", "research.html", "saas-ref.html", "voice-agent.css",
+  "mobile-ux.html",
 ]) {
   await copyFile(new URL(`web/${name}`, root), new URL(name, output));
 }
