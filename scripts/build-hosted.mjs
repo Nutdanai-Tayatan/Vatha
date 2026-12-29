@@ -19,11 +19,13 @@ await copyFile(new URL("web/downloads/vatha-android-recorder.apk", root),
 for (const name of [
   "history.html", "history.js", "mobile-audio.html", "mobile-audio.js", "mobile-sample.mp3",
   "mobile-call.html", "mobile-call.js", "mobile-call-signaling.js",
+  "mobile-dial.html", "mobile-dial.js",
   "mobile-stt.js", "mobile-stt-pcm.js", "research.html", "saas-ref.html", "voice-agent.css",
   "mobile-ux.html",
 ]) {
   await copyFile(new URL(`web/${name}`, root), new URL(name, output));
 }
+await copyFile(new URL("node_modules/@twilio/voice-sdk/dist/twilio.min.js", root), new URL("twilio-voice.js", output));
 await copyFile(new URL("web/hosted-index.html", root), new URL("index.html", output));
 await copyFile(new URL("web/hosted-windows-tests.html", root), new URL("windows-tests.html", output));
 await writeFile(new URL("history-config.json", output), JSON.stringify({ url: config.url, key: config.key }));

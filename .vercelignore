@@ -4,6 +4,7 @@
 __pycache__/
 models/
 dist/
+node_modules/
 *.log
 .env
 .env.*

@@ -2,37 +2,78 @@ const sessionKey = "vatha.history.session";
 const endpoint = "wss://stt-rt.soniox.com/transcribe-websocket";
 const finalMarkers = new Set(["<end>", "<fin>"]);
 
-export function hasTranscriptLogin() {
+export function transcriptAccessToken() {
   try {
     const session = JSON.parse(sessionStorage.getItem(sessionKey) || "null");
-    return Boolean(session?.access_token && session.expires_at > Date.now() / 1000 + 20);
+    return session?.expires_at > Date.now() / 1000 + 20 ? session.access_token : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
+export const hasTranscriptLogin = () => Boolean(transcriptAccessToken());
+
 async function getKeys(signal) {
-  if (!hasTranscriptLogin()) throw new Error("ลงชื่อเข้าใช้ Vatha ก่อนเริ่มถอดเสียง");
-  const { access_token } = JSON.parse(sessionStorage.getItem(sessionKey));
+  const accessToken = transcriptAccessToken();
+  if (!accessToken) throw new Error("ลงชื่อเข้าใช้ Vatha ก่อนเริ่มถอดเสียง");
   const response = await fetch("/api/mobile-stt-token", {
     method: "POST",
-    headers: { Authorization: `Bearer ${access_token}` },
+    headers: { Authorization: `Bearer ${accessToken}` },
     signal,
   });
   if (response.status === 401) throw new Error("เซสชันหมดอายุ กรุณาลงชื่อเข้าใช้อีกครั้ง");
   if (response.status === 403) throw new Error("บัญชีนี้ยังไม่มีสิทธิ์ทดลอง Soniox");
-  if (!response.ok) throw new Error("เชื่อม Soniox ไม่สำเร็จ ลองใหม่หรือเลือกบันทึกเสียงอย่างเดียว");
+  if (!response.ok) throw new Error("เชื่อม Soniox ไม่สำเร็จ ลองใหม่อีกครั้ง");
   return (await response.json()).keys;
 }
 
-function openTrack(context, key, model, language, onUpdate) {
+function captureAudio(context, source, silence) {
+  const node = new AudioWorkletNode(context, "vatha-mobile-pcm", { channelCount: 1, channelCountMode: "explicit" });
+  // Hold the opening seconds while the temporary key and WebSocket are still loading.
+  const pending = [];
+  let pendingBytes = 0;
+  let truncated = false;
+  let send;
+  let flushed;
+  node.port.onmessage = ({ data }) => {
+    if (data === "finished") { flushed?.(); return; }
+    if (send) { send(data); return; }
+    pending.push(data);
+    pendingBytes += data.byteLength;
+    while (pendingBytes > 380_000) {
+      pendingBytes -= pending.shift().byteLength;
+      truncated = true;
+    }
+  };
+  source.connect(node);
+  node.connect(silence);
+  return {
+    get truncated() { return truncated; },
+    streamTo(consume) {
+      send = consume;
+      pending.splice(0).forEach(consume);
+    },
+    flush() {
+      return new Promise(resolve => {
+        const timeout = setTimeout(resolve, 450);
+        flushed = () => { clearTimeout(timeout); resolve(); };
+        node.port.postMessage("finish");
+      });
+    },
+    close() {
+      source.disconnect(node);
+      node.disconnect();
+      node.port.close();
+    },
+  };
+}
+
+function openTrack(context, capture, key, model, language, onUpdate) {
   const socket = new WebSocket(endpoint, ["soniox-api-key", key]);
-  let node;
   let final = "";
   let done = false;
   let stopping = false;
   let failed = false;
-  let flush;
   let complete;
   const finished = new Promise(resolve => { complete = resolve; });
   const fail = () => {
@@ -77,7 +118,7 @@ function openTrack(context, key, model, language, onUpdate) {
       if (token.is_final) final += token.text;
       else draft += token.text;
     }
-    onUpdate({ final, draft });
+    onUpdate({ final, draft, error: capture.truncated ? "ถอดเสียงช่วงเริ่มต้นได้บางส่วน" : "" });
     if (message.finished) {
       done = true;
       complete(true);
@@ -86,12 +127,8 @@ function openTrack(context, key, model, language, onUpdate) {
 
   return {
     ready,
-    attach(source, silence) {
-      node = new AudioWorkletNode(context, "vatha-mobile-pcm", {
-        channelCount: 1, channelCountMode: "explicit",
-      });
-      node.port.onmessage = ({ data }) => {
-        if (data === "finished") { flush?.(); return; }
+    attach() {
+      capture.streamTo(data => {
         if (socket.readyState !== WebSocket.OPEN || failed || done) return;
         if (socket.bufferedAmount > 480_000) {
           fail();
@@ -99,19 +136,11 @@ function openTrack(context, key, model, language, onUpdate) {
           return;
         }
         socket.send(data);
-      };
-      source.connect(node);
-      node.connect(silence);
+      });
     },
     async finish() {
       if (failed || done) return done;
-      if (node) {
-        await new Promise(resolve => {
-          const timeout = setTimeout(resolve, 450);
-          flush = () => { clearTimeout(timeout); resolve(); };
-          node.port.postMessage("finish");
-        });
-      }
+      await capture.flush();
       if (socket.readyState !== WebSocket.OPEN) return false;
       if (!stopping) {
         stopping = true;
@@ -126,7 +155,6 @@ function openTrack(context, key, model, language, onUpdate) {
       return result;
     },
     close() {
-      node?.disconnect();
       if (socket.readyState < WebSocket.CLOSING) socket.close();
     },
   };
@@ -137,16 +165,26 @@ export async function startTranscription({ context, sources, silence, model, lan
     throw new Error("เบราว์เซอร์นี้ยังถอดสดไม่ได้ ลอง Safari หรือ Chrome รุ่นล่าสุด");
   }
   await context.audioWorklet.addModule("/mobile-stt-pcm.js");
-  const keys = await getKeys(signal);
-  const tracks = keys.map((key, index) => openTrack(context, key, model, languages[index],
-    result => onUpdate(index, result)));
-  const close = () => tracks.forEach(track => track.close());
+  signal.throwIfAborted();
+  const captures = [];
+  const tracks = [];
+  const close = () => {
+    signal.removeEventListener("abort", close);
+    tracks.splice(0).forEach(track => track.close());
+    captures.splice(0).forEach(capture => capture.close());
+  };
   signal.addEventListener("abort", close, { once: true });
   try {
+    for (const source of sources) captures.push(captureAudio(context, source, silence));
+    const keys = await getKeys(signal);
     signal.throwIfAborted();
+    if (keys?.length !== sources.length) throw new Error("Soniox ยังเชื่อมเสียงได้ไม่ครบทั้งสองฝั่ง");
+    for (const [index, key] of keys.entries()) {
+      tracks.push(openTrack(context, captures[index], key, model, languages[index], result => onUpdate(index, result)));
+    }
     await Promise.all(tracks.map(track => track.ready));
     signal.throwIfAborted();
-    tracks.forEach((track, index) => track.attach(sources[index], silence));
+    tracks.forEach(track => track.attach());
     return { close, finish: () => Promise.all(tracks.map(track => track.finish())) };
   } catch (error) {
     close();

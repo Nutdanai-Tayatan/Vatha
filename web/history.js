@@ -8,7 +8,7 @@ let login = JSON.parse(sessionStorage.getItem(storageKey) || "null");
 let config;
 let busy = false;
 const mobilePage = new URLSearchParams(location.search).get("from");
-const returnPath = ["mobile-audio", "mobile-call"].includes(mobilePage) ? `/${mobilePage}` : null;
+const returnPath = ["mobile-audio", "mobile-call", "mobile-dial"].includes(mobilePage) ? `/${mobilePage}` : null;
 
 async function request(path, { method = "GET", body, authenticated = true } = {}) {
   const headers = { apikey: config.key, "Content-Type": "application/json" };
@@ -168,7 +168,7 @@ fetch("/history/config", { signal: AbortSignal.timeout(5000) }).then(response =>
   if (login && returnPath) {
     const link = document.createElement("a");
     link.href = returnPath;
-    link.textContent = mobilePage === "mobile-call" ? "กลับไปหน้าสร้างสาย" : "กลับไปหน้าถอดเสียงบนมือถือ";
+    link.textContent = mobilePage === "mobile-audio" ? "กลับไปหน้าถอดเสียงบนมือถือ" : "กลับไปหน้าโทรผ่าน Vatha";
     note.before(link);
     loadCalls();
   } else if (login) loadCalls();

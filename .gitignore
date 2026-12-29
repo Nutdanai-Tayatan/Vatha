@@ -8,4 +8,5 @@ desktop-settings.tmp
 .env
 .env.*
 dist/
+node_modules/
 supabase/project.json

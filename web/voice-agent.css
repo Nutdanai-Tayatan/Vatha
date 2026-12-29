@@ -44,27 +44,134 @@ code { overflow-wrap: anywhere; }
 .model-summary th, .model-summary td { padding: 10px 12px; text-align: left; vertical-align: top; }
 .model-summary thead { background: #d1e5d9; }
 .model-summary tbody tr { border-top: 1px solid #b5d0c2; }
-.saas-reference-page { width: min(100% - 32px, 1220px); }
+.saas-reference-page {
+  width: min(100% - 32px, 1220px);
+  --reference-component-accent: #984b0b;
+}
+.landing-design-intro {
+  border-color: #c6daf9;
+  background: linear-gradient(110deg, #f6faff, #e2edff);
+  color: #163d75;
+}
+.landing-design-intro p { max-width: 76ch; }
+.landing-design-list {
+  margin-top: 12px;
+  padding-inline-start: 0;
+  list-style-position: inside;
+}
+.landing-design-list li { margin: 0; }
+.landing-design-list li:has(.reference-branding-icon) {
+  border-color: var(--reference-highlight-strong);
+  background: var(--reference-highlight);
+}
+.landing-design-list li::marker { color: #175abd; font-weight: 750; }
+.landing-design-list h3 { display: inline; font-size: 1.05rem; }
+.landing-design-list a { color: #174c95; }
+.landing-design-list p { margin-top: .35rem; color: var(--muted); }
 .reference-table { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
 .reference-table table { width: 100%; min-width: 970px; border-collapse: collapse; font-size: .94rem; }
 .reference-table caption { padding: 14px 16px; text-align: left; font-weight: 700; }
 .reference-table th, .reference-table td { padding: 11px 12px; text-align: left; vertical-align: top; }
 .reference-table thead { background: #e0eee6; }
 .reference-table thead th:nth-child(n+4):nth-child(-n+7) { text-align: center; }
-.reference-table tbody tr { border-top: 1px solid var(--line); }
-.reference-table tbody tr:target { background: #e0eee6; }
+.reference-table tbody tr {
+  border-top: 1px solid var(--line);
+  background: var(--reference-highlight, transparent);
+}
+.reference-table tbody tr:target { background: var(--reference-highlight-strong, #e0eee6); }
 .reference-table tbody th { min-width: 155px; }
+.reference-table tbody th[scope="row"] { box-shadow: inset 3px 0 var(--reference-highlight-accent, transparent); }
 .reference-table th small { display: block; color: var(--muted); font-weight: 400; }
 .reference-table td:last-child { min-width: 260px; }
 .reference-table td.reference-score { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .reference-breakdown { display: block; min-width: 110px; color: var(--muted); line-height: 1.45; white-space: normal; }
 .reference-table .reference-total { font-size: 1.06rem; }
-.reference-table .reference-best { background: #eaf3ec; color: var(--green); font-weight: 750; }
+.reference-table .reference-best {
+  background: var(--reference-highlight-strong, #eaf3ec);
+  color: var(--reference-highlight-accent, var(--green));
+  font-weight: 750;
+}
 .reference-table .sources { margin-top: 4px; }
+.saas-reference-page :is(tr, a):has(.reference-verified) {
+  --reference-highlight: #e5f3eb;
+  --reference-highlight-strong: #d4ebde;
+  --reference-highlight-accent: #146348;
+}
+.saas-reference-page :is(tr, a):has(.reference-ui-icon) {
+  --reference-highlight: #e8f1fe;
+  --reference-highlight-strong: #d6e6fc;
+  --reference-highlight-accent: #175abd;
+}
+.saas-reference-page :is(tr, a):has(.reference-component-icon) {
+  --reference-highlight: #fff2df;
+  --reference-highlight-strong: #f9e2bf;
+  --reference-highlight-accent: var(--reference-component-accent);
+}
+.saas-reference-page :is(tr, a, .landing-design-list li):has(.reference-branding-icon) {
+  --reference-highlight: #f1e9fb;
+  --reference-highlight-strong: #e8d9f8;
+  --reference-highlight-accent: #6e36ad;
+}
+.reference-table tbody tr:has(.reference-branding-icon):has(.reference-component-icon) th[scope="row"] {
+  box-shadow: inset 3px 0 var(--reference-highlight-accent), inset 6px 0 var(--reference-component-accent);
+}
+.saas-reference-page a[href^="#ref-"]:has(:is(.reference-verified, .reference-ui-icon, .reference-branding-icon, .reference-component-icon)) {
+  padding: .1rem .35rem;
+  border-radius: 5px;
+  background: var(--reference-highlight-strong);
+}
 .reference-priority { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: .83rem; font-weight: 650; white-space: nowrap; }
+.reference-verified {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  margin-inline-end: .3rem;
+  border-radius: 50%;
+  background: #146348;
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 750;
+  line-height: 1;
+  vertical-align: .1em;
+}
+.reference-branding-icon, .reference-ui-icon, .reference-component-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-inline-end: .3rem;
+  border-radius: 5px;
+  color: #fff;
+  font-size: .9rem;
+  line-height: 1;
+  vertical-align: middle;
+}
+.reference-branding-icon { background: #6e36ad; }
+.reference-ui-icon { background: #175abd; }
+.reference-component-icon { background: var(--reference-component-accent); }
+.reference-component-icon::before {
+  content: "";
+  width: .24rem;
+  height: .24rem;
+  border-radius: 1px;
+  background: currentColor;
+  box-shadow: .33rem 0, 0 .33rem, .33rem .33rem;
+  transform: translate(-.165rem, -.165rem);
+}
+.reference-ui-icon::before {
+  content: "";
+  width: .72rem;
+  height: .62rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: linear-gradient(currentColor, currentColor) left 30% / 100% 1px no-repeat,
+              linear-gradient(currentColor, currentColor) 32% bottom / 1px 70% no-repeat;
+}
 .priority-leading { color: #164433; background: #d7ece2; }
 .priority-recommended { color: #28496a; background: #e7eff8; }
 .priority-specific { color: #4c5854; background: #eef1ef; }
+.priority-component { color: var(--reference-component-accent); background: #f9e2bf; }
 .reference-scroll-hint { display: none; color: var(--muted); }
 .mobile-ux-table table { min-width: 640px; }
 .mobile-ux-table thead th:nth-child(4) { text-align: left; }
@@ -105,6 +212,9 @@ code { overflow-wrap: anywhere; }
 #call-invite-url { width: 100%; padding: 8px 10px; border: 1px solid #83a697; border-radius: 8px; font: inherit; }
 #call-status { font-weight: 650; }
 #call-duration { color: var(--muted); }
+#dial-start { background: var(--green); color: white; }
+#dial-number { width: 100%; font-variant-numeric: tabular-nums; }
+#dial-status { font-weight: 650; }
 .mobile-clip { display: block; max-width: 100%; margin: 4px 0; font: inherit; }
 .mobile-audio-controls { margin: 14px 0 8px; }
 .mobile-audio-track meter { display: block; width: 100%; height: 16px; }

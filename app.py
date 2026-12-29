@@ -19,6 +19,7 @@ import sounddevice as sd
 
 from loopback import checked, ole, process_audio
 from cloud_audio import api_key, availability, open_stt, role_play_stream
+from meet_transcript import MeetTranscript
 
 ROOT = Path(__file__).resolve().parent
 PORT = int(os.environ.get("VATHA_PORT", "38731"))
@@ -596,4 +597,5 @@ if __name__ == "__main__":
                     web.get("/devices", server.devices),
                     web.get("/events", server.events), web.get("/tab", server.tab),
                     web.post("/start", server.begin), web.post("/stop", server.stop_session)])
+    app.add_routes(MeetTranscript(ORIGIN, ROOT / "web").routes())
     web.run_app(app, host="127.0.0.1", port=PORT, access_log=None)

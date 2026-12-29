@@ -1,10 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "",
+  "installCommand": "npm ci",
   "buildCommand": "node scripts/build-hosted.mjs",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/mobile-dial", "destination": "/mobile-dial.html" },
     { "source": "/mobile-call", "destination": "/mobile-call.html" },
     { "source": "/mobile-audio", "destination": "/mobile-audio.html" },
     { "source": "/windows-tests", "destination": "/windows-tests.html" },

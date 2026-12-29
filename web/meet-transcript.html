@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ทดสอบบทถอด Google Meet · Vatha</title>
+  <link rel="stylesheet" href="/voice-agent.css">
+  <script type="module" src="/meet-transcript.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a class="brand" href="/">Vatha</a>
+      <nav aria-label="เมนู"><a href="/#mvp">กลับชุดทดสอบ</a></nav>
+    </header>
+    <h1>ทดสอบบทถอด Google Meet</h1>
+    <p class="intro">ดูว่าใครพูดอะไรและพูดเมื่อไร จากบทถอดที่ Google Meet สร้างไว้</p>
+    <section class="section card" aria-labelledby="google-heading">
+      <h2 id="google-heading">บัญชี Google</h2>
+      <form action="/meet-transcript/connect" method="post" class="practice-controls">
+        <button id="meet-connect" disabled>เชื่อมบัญชี Google</button>
+      </form>
+      <p id="meet-connection" role="status">กำลังตรวจการเชื่อมต่อ…</p>
+    </section>
+    <section class="section card primary" aria-labelledby="lookup-heading">
+      <h2 id="lookup-heading">ดึงบทถอดการประชุม</h2>
+      <p id="meet-help" class="intro">เปิดใช้การถอดเสียงใน Google Meet ระหว่างประชุม แล้วกดดึงบทถอดหลังจบประชุม</p>
+      <form id="meet-lookup" class="practice-controls history-controls mobile-audio-controls">
+        <label for="meet-link">ลิงก์ Google Meet หรือรหัสห้อง
+          <input id="meet-link" name="meeting" placeholder="abc-defg-hij" aria-describedby="meet-help"
+                 autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="500" required>
+        </label>
+        <button id="meet-fetch" type="submit" disabled>ดึงบทถอด</button>
+      </form>
+      <p id="meet-result" role="status"></p>
+    </section>
+    <section id="meet-transcript" class="section card transcript" aria-labelledby="transcript-heading" hidden>
+      <h2 id="transcript-heading">บทถอดการประชุม</h2>
+      <ol id="meet-entries"></ol>
+    </section>
+  </main>
+</body>
+</html>

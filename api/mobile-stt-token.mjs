@@ -1,4 +1,4 @@
-const requestTimeout = () => AbortSignal.timeout(8_000);
+import { mobileTester, requestTimeout } from "../lib/mobile-tester.mjs";
 
 export default async function mobileSttToken(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -7,28 +7,12 @@ export default async function mobileSttToken(req, res) {
     return res.status(405).json({ error: "method" });
   }
 
-  const authorization = req.headers.authorization;
-  if (!authorization?.startsWith("Bearer ")) return res.status(401).json({ error: "auth" });
-  const {
-    VATHA_SUPABASE_URL: url, VATHA_SUPABASE_KEY: key, VATHA_STT_TESTER_EMAIL: tester,
-    VATHA_SONIOX_API_KEY: soniox,
-  } = process.env;
-  if (!url || !key || !tester || !soniox) return res.status(503).json({ error: "configuration" });
+  const { user, status, error } = await mobileTester(req.headers.authorization);
+  if (!user) return res.status(status).json({ error });
+  const soniox = process.env.VATHA_SONIOX_API_KEY;
+  if (!soniox) return res.status(503).json({ error: "configuration" });
 
-  const headers = { apikey: key, Authorization: authorization };
   try {
-    const userResponse = await fetch(`${url}/auth/v1/user`, { headers, signal: requestTimeout() });
-    if (userResponse.status === 401 || userResponse.status === 403) return res.status(401).json({ error: "auth" });
-    if (!userResponse.ok) return res.status(502).json({ error: "auth_service" });
-    const user = await userResponse.json();
-    if (user.email?.toLowerCase() !== tester.trim().toLowerCase()) return res.status(403).json({ error: "tester" });
-
-    const membership = await fetch(`${url}/rest/v1/vatha_members?select=workspace_id&limit=1`, {
-      headers, signal: requestTimeout(),
-    });
-    if (!membership.ok) return res.status(502).json({ error: "auth_service" });
-    if (!(await membership.json()).length) return res.status(403).json({ error: "tester" });
-
     const keys = await Promise.all(["mic", "sample"].map(async track => {
       const response = await fetch("https://api.soniox.com/v1/auth/temporary-api-key", {
         method: "POST",
