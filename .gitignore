@@ -8,5 +8,9 @@ desktop-settings.tmp
 .env
 .env.*
 dist/
+.next/
+out/
+public/*
+!public/brand/
 node_modules/
 supabase/project.json

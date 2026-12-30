@@ -4,6 +4,10 @@
 __pycache__/
 models/
 dist/
+.next/
+out/
+public/*
+!public/brand/
 node_modules/
 *.log
 .env

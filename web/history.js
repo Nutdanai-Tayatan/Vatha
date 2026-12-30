@@ -8,7 +8,7 @@ let login = JSON.parse(sessionStorage.getItem(storageKey) || "null");
 let config;
 let busy = false;
 const mobilePage = new URLSearchParams(location.search).get("from");
-const returnPath = ["mobile-audio", "mobile-call", "mobile-dial"].includes(mobilePage) ? `/${mobilePage}` : null;
+const returnPath = ["mobile-audio", "mobile-call", "mobile-dial", "meeting-bot"].includes(mobilePage) ? `/${mobilePage}` : null;
 
 async function request(path, { method = "GET", body, authenticated = true } = {}) {
   const headers = { apikey: config.key, "Content-Type": "application/json" };

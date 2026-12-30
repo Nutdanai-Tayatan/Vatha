@@ -10,9 +10,11 @@ Vatha เป็น SaaS อิสระสำหรับองค์กรท�
 
 ## เว็บทดลองบน Vercel
 
-ตั้ง `VATHA_SUPABASE_URL` และ `VATHA_SUPABASE_KEY` ให้ตรงกับโปรเจกต์ Supabase เดิม โดยใช้ **publishable key** สำหรับหน้าเข้าสู่ระบบ จากนั้น Vercel ใช้ `node scripts/build-hosted.mjs` เพื่อสร้างหน้าเว็บใน `dist/` หน้า Research เปิดอ่านได้ทันที ส่วนประวัติสายใช้บัญชี Vatha และสิทธิ์ทีมใน Supabase
+ใช้ Node.js 20.9 ขึ้นไป รัน `npm ci` และ `npm run dev` แล้วเปิด [Vatha](http://127.0.0.1:3000/) หน้า `/research` รวมเดโมและงานวิจัย ส่วนเมนู Login เปิดหน้าลงชื่อเข้าใช้เดิมของประวัติสาย ปุ่มดาวน์โหลด Windows ให้ไฟล์ซอร์ส ZIP สำหรับชุดทดลอง ซึ่งต้องรัน `setup.ps1` ก่อนเปิด `Open-Vatha.cmd`
 
-การซ้อมด้วยเสียงและการถอดเสียงออกของ Windows ยังรันในชุดทดสอบบนเครื่อง [สายเสียงผ่านลิงก์](https://vatha.vercel.app/mobile-call) ทดสอบเสียงระหว่างเบราว์เซอร์สองเครื่อง ส่วนการจับเสียงออกของสายโทรศัพท์และแอปอื่นบนมือถือยังอยู่ในงานวิจัย
+ตั้ง `VATHA_SUPABASE_URL` และ `VATHA_SUPABASE_KEY` ให้ตรงกับโปรเจกต์ Supabase เดิม โดยใช้ **publishable key** สำหรับหน้าเข้าสู่ระบบ Vercel ใช้ `npm run build` เพื่อ export หน้า Next.js และเดโมเดิมไปยัง `out/` โดย API ของเดโมยังใช้ Vercel Functions เดิม หน้า Research เปิดอ่านได้ทันที ส่วนประวัติสายใช้บัญชี Vatha และสิทธิ์ทีมใน Supabase
+
+ก่อนเปิดเดโมเสียงบน Windows หรือ Google Meet จากหน้า Research ให้เปิด PowerShell อีกหน้าต่าง ตั้ง `$env:VATHA_PORT = '38825'` และรัน `.\start.ps1` เพื่อให้เดโมเปิดกับบริการบนเครื่องผ่าน origin เดิม `http://127.0.0.1:38825` ในโหมด `npm run dev` เดโมที่ต้องใช้ API โฮสต์จะเรียก Vercel Functions ของ Vatha ผ่าน dev server ส่วน [สายเสียงผ่านลิงก์](https://vatha.vercel.app/mobile-call) ทดสอบเสียงระหว่างเบราว์เซอร์สองเครื่อง
 
 หน้า [ทดสอบเสียงบนมือถือ](https://vatha.vercel.app/mobile-audio) บันทึกไมค์และเสียงไฟล์ที่เล่นในหน้าเป็นสองแทร็ก ฟังหรือดาวน์โหลดได้หลังจบรอบ โหมดบันทึกอย่างเดียวใช้ได้โดยไม่ลงชื่อเข้าใช้ ส่วนโหมด Soniox ถอดสดทั้งสองแทร็กและเลือกได้ระหว่าง `stt-rt-v6` กับ `stt-rt-v5` ฟังก์ชันบน Vercel ใช้ `VATHA_STT_TESTER_EMAIL` จำกัดบัญชีทดลอง และใช้ `VATHA_SONIOX_API_KEY` ที่มีสิทธิ์ออกคีย์ชั่วคราวสำหรับ Realtime STT คีย์หลักอยู่ฝั่งเซิร์ฟเวอร์
 
